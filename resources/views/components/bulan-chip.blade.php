@@ -33,9 +33,14 @@
 @endphp
 
 <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-slate-200/60 pt-2.5">
-    <span class="mr-0.5 text-[10px] font-bold uppercase tracking-widest text-slate-400">Pilih cepat</span>
+    <span class="mr-0.5 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M4 8h16M6 6h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2z"/>
+        </svg>
+        Pilih cepat
+    </span>
 
-    <div class="bulan-rail">
+    <div class="bulan-rail" role="group" aria-label="Pilih bulan">
         <a href="{{ $aksi . ($teruskan ? '?' . http_build_query($teruskan) : '') }}"
            title="Tampilkan semua bulan"
            class="bulan-chip {{ $bulanAktif === '' ? 'is-aktif' : '' }}">

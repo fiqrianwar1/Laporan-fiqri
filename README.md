@@ -44,6 +44,11 @@ satu blok berisi semua pekerjaan hari itu:
 
 ![Laporan Harian Oplosan halaman 2](docs/screenshots/laporan-harian-desktop-hal2.png)
 
+Rincian satu tanggal bisa dibuka per pekerjaan. Tiap pekerjaan punya tombol **Edit** (membuka
+halaman Edit Oplosan untuk pekerjaan itu) dan **Hapus**:
+
+![Rincian pekerjaan laporan harian](docs/screenshots/laporan-harian-rincian.png)
+
 ### Surat Jalan
 Rekap barang keluar gudang. Halaman ini dibuka dengan ringkasan cepat di bagian atas: jumlah surat,
 jumlah barang, total unit terkirim, dan jumlah jenis barang. Di bawahnya ada daftar **Barang Paling
@@ -130,6 +135,7 @@ Bottom navigation, kartu bertumpuk, dan tombol besar supaya nyaman dipakai satu 
 Daftar yang isinya sudah menumpuk tidak dibentangkan semua — dipotong per halaman supaya halaman tetap pendek dan enak dilihat:
 
 - **Laporan harian** — 10 tanggal per halaman (satu tanggal = satu blok, dipaginasi per hari).
+  Tiap pekerjaan di dalam blok bisa dibuka lewat tombol **Edit** (menuju halaman Edit Oplosan) atau **Hapus**.
 - **Laporan oplosan, riwayat order, surat jalan** — 10 nota / surat per halaman.
 - **Dashboard, aktivitas terbaru** — empat daftar (oplosan, order, laporan harian, surat jalan) masing-masing 5–6 baris per halaman, dengan **parameter halaman terpisah** (`hal_oplosan`, `hal_order`, `hal_harian`, `hal_surat`) supaya membuka halaman 2 satu daftar tidak menggeser daftar lainnya.
 - Nota di dashboard dipotong **per nota**, bukan per baris item, jadi satu nota berisi 7 barang tetap utuh dalam satu halaman. Laporan harian dipotong **per tanggal**, surat jalan **per nomor surat**.
@@ -283,6 +289,8 @@ app/
 docs/screenshots/                  Screenshot untuk README
 scripts/
   ambil-screenshot.mjs             Ambil screenshot otomatis (Playwright)
+  ambil-screenshot-rincian.mjs     Screenshot blok tanggal yang rinciannya dibuka
+  cek-tombol-edit.mjs              Cek tombol Edit laporan harian tidak terpotong & href-nya benar
   render-contoh-pdf.php            Bikin contoh PDF dari data dummy (cek tampilan)
 
 public/images/

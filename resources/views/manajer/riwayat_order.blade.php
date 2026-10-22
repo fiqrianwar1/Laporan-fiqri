@@ -12,17 +12,15 @@
 
     <div class="space-y-5">
         {{-- ================= HEADER ================= --}}
-        <div class="page-head">
-            <div>
-                <div class="pill pill-emerald mb-2">
-                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600"></span>
-                    Mode Pantau
+        <div class="hero-dash">
+            <div class="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div class="min-w-0">
+                    <p class="hero-meta">Mode Pantau &middot; {{ now()->locale('id')->translatedFormat('l, j F Y') }}</p>
+                    <h1 class="hero-title">Riwayat Order (Pantau)</h1>
+                    <p class="hero-sub">Periksa pemakaian anggaran belanja bahan &amp; consumable. Tanpa aksi ubah data.</p>
                 </div>
-                <h1 class="page-title">Riwayat Order (Pantau)</h1>
-                <p class="page-sub">Periksa pemakaian anggaran belanja bahan &amp; consumable. Tanpa aksi ubah data.</p>
-            </div>
 
-            <div class="page-actions">
+                <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('riwayat-order.pdf', request()->query()) }}" class="btn btn-outline btn-sm">
                     <svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -36,25 +34,28 @@
                     </svg>
                     Dashboard
                 </a>
+            
+                </div>
+            </div>
+            <div class="kipas-hero" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
         </div>
 
         {{-- ================= RINGKASAN ================= --}}
         <div class="grid gap-4 lg:grid-cols-3">
             {{-- Total belanja jadi sorotan --}}
-            <div class="card relative flex h-full flex-col overflow-hidden bg-gradient-to-br from-indigo-700 via-indigo-800 to-slate-900 p-6 text-white shadow-lg shadow-indigo-900/25 lg:col-span-2">
-                <div class="animate-floaty pointer-events-none absolute -right-10 -top-14 h-44 w-44 rounded-full bg-white/10 blur-3xl"></div>
-                <div class="pointer-events-none absolute -left-10 bottom-0 h-32 w-32 rounded-full bg-violet-400/20 blur-3xl"></div>
+            <div class="card relative flex h-full flex-col overflow-hidden bg-blue-700 p-6 text-white lg:col-span-2">
 
                 <div class="relative z-10 flex items-start justify-between gap-4">
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-200">Total Belanja Periode Ini</p>
+                        <p class="text-[11px] font-bold text-white/70">Total Belanja Periode Ini</p>
                         <p class="angka mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ $rupiah($totalBelanja) }}</p>
-                        <p class="mt-1.5 text-xs text-indigo-100/85">
+                        <p class="mt-1.5 text-xs text-white/80">
                             {{ number_format($jumlahNota) }} nota · {{ $jumlahBaris }} item · {{ $jumlahBarang }} jenis barang · sudah setelah diskon
                         </p>
                     </div>
-                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white/15 ring-1 ring-white/25">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V6m0 10v-2"/>
@@ -71,7 +72,7 @@
                     </span>
                     @if ($bulan || $tahun)
                         <a href="{{ route('manajer.riwayat-order') }}"
-                           class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-indigo-700 transition hover:bg-indigo-50">
+                           class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-blue-700 transition hover:bg-blue-50">
                             Tampilkan semua periode
                         </a>
                     @endif
@@ -81,27 +82,27 @@
             {{-- Rata-rata + total diskon --}}
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
                 <div class="card card-hover flex items-center gap-4 p-5">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-8-5v5m-4 4V4m4 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Rata-rata per Nota</p>
+                        <p class="text-[11px] font-bold text-slate-500">Rata-rata per Nota</p>
                         <p class="angka truncate text-lg font-extrabold tracking-tight text-slate-900">{{ $rupiah($rataPerNota) }}</p>
                         <p class="text-xs text-slate-400">Nilai belanja satu nota</p>
                     </div>
                 </div>
 
                 <div class="card card-hover flex items-center gap-4 p-5">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-lg shadow-emerald-500/30">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/>
                         </svg>
                     </div>
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Potongan Diskon</p>
+                        <p class="text-[11px] font-bold text-slate-500">Total Potongan Diskon</p>
                         <p class="angka truncate text-lg font-extrabold tracking-tight text-emerald-600">{{ $rupiah($totalDiskon) }}</p>
                         <p class="text-xs text-slate-400">Hemat dari diskon pembelian</p>
                     </div>
@@ -114,7 +115,7 @@
             <div class="card overflow-hidden">
                 <div class="card-head flex">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/25">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-white">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
                             </svg>
@@ -129,8 +130,7 @@
                 <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5">
                     @foreach ($perCabang as $c)
                         @php $persen = $totalNilaiNota > 0 ? round(($c['nilai'] / $totalNilaiNota) * 100) : 0; @endphp
-                        <div class="group relative overflow-hidden rounded-2xl border-slate-200/70 bg-gradient-to-br from-white to-slate-50/80 p-4 transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg">
-                            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-emerald-500/5 blur-2xl transition group-hover:bg-emerald-500/10"></div>
+                        <div class="group relative overflow-hidden rounded-xl border border-slate-300 bg-white p-4 transition hover:border-emerald-200 hover:shadow-lg">
                             <div class="relative z-10">
                                 <div class="flex items-start justify-between gap-3">
                                     <div class="min-w-0">
@@ -145,7 +145,7 @@
                                 </p>
 
                                 <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                                    <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-600"
+                                    <div class="h-full rounded-full bg-emerald-600"
                                          style="width: {{ max($persen, 2) }}%"></div>
                                 </div>
                             </div>
@@ -158,7 +158,7 @@
         <div class="card overflow-hidden">
             <div class="card-head flex">
                 <div class="flex items-center gap-3">
-                    <div class="icon-badge bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/20">
+                    <div class="icon-badge bg-slate-800 text-white">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-.293.707L15 12.414V19l-6 3v-9.586L3.293 6.707A1 1 0 0 1 3 6V4Z"/>
@@ -239,7 +239,7 @@
             <div class="card overflow-hidden">
                 <div class="card-head flex">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-md shadow-rose-500/30">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-600 text-white">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V6m0 10v-2"/>
@@ -290,7 +290,7 @@
             @if ($notas->isEmpty())
                 <div class="px-6 py-14">
                     <div class="mx-auto flex max-w-sm flex-col items-center text-center">
-                        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 shadow-inner">
+                        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-slate-100 text-slate-400 shadow-inner">
                             <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                       d="M9 14h6m-7-4h8M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>

@@ -30,9 +30,9 @@
         ->count() > 1;
 @endphp
 
-<div class="bg-white/70 transition hover:bg-white {{ $loop->first ? '' : 'border-t border-slate-200/60' }}">
+<div class="bg-white transition hover:bg-slate-50/60 {{ $loop->first ? '' : 'border-t border-slate-200/60' }}">
     <div class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5">
-        <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+        <span class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
             </svg>
@@ -47,7 +47,7 @@
         <div class="min-w-0 flex-1">
             <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-slate-800">
                 @if ($nomorKembar)
-                    <span class="inline-flex shrink-0 items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-700 ring-1 ring-amber-100"
+                    <span class="inline-flex shrink-0 items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 ring-1 ring-amber-100"
                           title="Urutan surat ini pada periode yang sedang ditampilkan">
                         Surat {{ $nomorKartu }}
                     </span>
@@ -94,97 +94,97 @@
         </summary>
 
         <div class="table-wrap overflow-x-auto overscroll-x-contain">
-        @if ($fotoPrint->isNotEmpty())
-            {{-- Bukti foto print, ukurannya diseragamkan supaya rapi. --}}
-            <div class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-2.5">
-                @foreach ($fotoPrint as $path)
-                    <a href="{{ Storage::url($path) }}" target="_blank"
-                       class="group/foto relative block h-20 w-20 shrink-0 overflow-hidden rounded-lg ring-1 ring-slate-200 transition hover:ring-2 hover:ring-indigo-400"
-                       title="Buka foto print ini">
-                        <img src="{{ Storage::url($path) }}" alt="Foto print {{ $surat['nomor'] }}"
-                             loading="lazy"
-                             class="h-full w-full object-cover transition duration-200 group-hover/foto:scale-105">
-                        <span class="absolute inset-x-0 bottom-0 bg-slate-900/65 py-0.5 text-center text-[9px] font-bold uppercase tracking-wide text-white">
-                            Foto
-                        </span>
+            @if ($fotoPrint->isNotEmpty())
+                {{-- Bukti foto print, ukurannya diseragamkan supaya rapi. --}}
+                <div class="mb-4 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200/80 bg-slate-50/60 p-2.5">
+                    @foreach ($fotoPrint as $path)
+                        <a href="{{ Storage::url($path) }}" target="_blank"
+                           class="group/foto relative block h-20 w-20 shrink-0 overflow-hidden rounded-lg ring-1 ring-slate-200 transition hover:ring-2 hover:ring-indigo-400"
+                           title="Buka foto print ini">
+                            <img src="{{ Storage::url($path) }}" alt="Foto print {{ $surat['nomor'] }}"
+                                 loading="lazy"
+                                 class="h-full w-full object-cover transition duration-200 group-hover/foto:scale-105">
+                            <span class="absolute inset-x-0 bottom-0 bg-slate-900/65 py-0.5 text-center text-[9px] font-bold text-white">
+                                Foto
+                            </span>
+                        </a>
+                    @endforeach
+
+                    <a href="{{ Storage::url($fotoPrint->first()) }}" target="_blank"
+                       class="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 transition hover:bg-indigo-50">
+                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2 1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/>
+                        </svg>
+                        {{ $fotoPrint->count() > 1 ? 'Lihat ' . $fotoPrint->count() . ' Foto' : 'Lihat Foto' }}
                     </a>
-                @endforeach
+                </div>
+            @endif
 
-                <a href="{{ Storage::url($fotoPrint->first()) }}" target="_blank"
-                   class="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-2 text-[11px] font-bold text-indigo-600 shadow-sm ring-1 ring-indigo-100 transition hover:bg-indigo-50">
-                    <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                              d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2 1.586-1.586a2 2 0 0 1 2.828 0L20 14m-6-6h.01M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/>
-                    </svg>
-                    {{ $fotoPrint->count() > 1 ? 'Lihat ' . $fotoPrint->count() . ' Foto' : 'Lihat Foto' }}
-                </a>
-            </div>
-        @endif
-
-        <table class="table-item min-w-[880px]">
-            <thead>
-                <tr>
-                    <th class="td-no">#</th>
-                    <th>Kode Barang</th>
-                    <th>Nama Barang / Cat</th>
-                    <th>Kemasan</th>
-                    <th class="text-right">Jumlah</th>
-                    <th>Asal Penyimpanan</th>
-                    <th>Keterangan</th>
-                    @if ($bisaAksi)
-                        <th class="text-center">Aksi</th>
-                    @endif
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($surat['items'] as $item)
+            <table class="table-item min-w-[880px]">
+                <thead>
                     <tr>
-                        <td class="td-no">{{ $item->nomor_urut ?? $loop->iteration }}</td>
-                        <td class="font-semibold text-slate-700">{{ $item->kode_barang ?: '—' }}</td>
-                        <td class="font-semibold text-slate-800">{{ $item->nama_barang }}</td>
-                        <td>{{ $item->kemasan_barang ?: '—' }}</td>
-                        <td class="text-right"><span class="angka-sel">{{ number_format($item->jumlah) }}</span></td>
-                        <td>{{ $item->asal_penyimpanan ?: '—' }}</td>
-                        <td class="text-slate-500">{{ $item->keterangan ?: '—' }}</td>
+                        <th class="td-no">#</th>
+                        <th>Kode Barang</th>
+                        <th>Nama Barang / Cat</th>
+                        <th>Kemasan</th>
+                        <th class="text-right">Jumlah</th>
+                        <th>Asal Penyimpanan</th>
+                        <th>Keterangan</th>
                         @if ($bisaAksi)
-                            <td>
-                                <div class="flex items-center justify-center gap-1.5">
-                                    <a href="{{ route('surat-jalan.edit', $item) }}"
-                                       class="btn-act bg-amber-50 text-amber-700 hover:bg-amber-100" title="Edit barang ini">
-                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                                        </svg>
-                                        Edit
-                                    </a>
-                                    <form action="{{ route('surat-jalan.destroy', $item) }}" method="POST"
-                                          onsubmit="return confirm('Yakin hapus barang ini dari surat? Data yang dihapus tidak bisa dikembalikan.')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn-act bg-rose-50 text-rose-600 hover:bg-rose-100" title="Hapus barang ini">
-                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 7h12M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-7 0v12a1 1 0 001 1h6a1 1 0 001-1V7"/>
-                                            </svg>
-                                            Hapus
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
+                            <th class="text-center">Aksi</th>
                         @endif
                     </tr>
-                @endforeach
-            </tbody>
-            <tfoot>
-                <tr>
-                    {{-- 4 kolom sebelum Jumlah (#, Kode, Nama, Kemasan). --}}
-                    <td colspan="4" class="angka-label border-t-2 border-slate-200 text-right">
-                        Total Jumlah Barang
-                    </td>
-                    <td class="border-t-2 border-slate-200 text-right"><span class="angka-total">{{ number_format($totalJumlah) }}</span></td>
-                    {{-- Sisa: Asal Penyimpanan, Keterangan (+ Aksi kalau ada). --}}
-                    <td class="border-t-2 border-slate-200" colspan="{{ $bisaAksi ? 3 : 2 }}"></td>
-                </tr>
-            </tfoot>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($surat['items'] as $item)
+                        <tr>
+                            <td class="td-no">{{ $item->nomor_urut ?? $loop->iteration }}</td>
+                            <td class="font-semibold text-slate-700">{{ $item->kode_barang ?: '—' }}</td>
+                            <td class="font-semibold text-slate-800">{{ $item->nama_barang }}</td>
+                            <td>{{ $item->kemasan_barang ?: '—' }}</td>
+                            <td class="text-right"><span class="angka-sel">{{ number_format($item->jumlah) }}</span></td>
+                            <td>{{ $item->asal_penyimpanan ?: '—' }}</td>
+                            <td class="text-slate-500">{{ $item->keterangan ?: '—' }}</td>
+                            @if ($bisaAksi)
+                                <td>
+                                    <div class="flex items-center justify-center gap-1.5">
+                                        <a href="{{ route('surat-jalan.edit', $item) }}"
+                                           class="btn-act bg-amber-50 text-amber-700 hover:bg-amber-100" title="Edit barang ini">
+                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                            </svg>
+                                            Edit
+                                        </a>
+                                        <form action="{{ route('surat-jalan.destroy', $item) }}" method="POST"
+                                              onsubmit="return confirm('Yakin hapus barang ini dari surat? Data yang dihapus tidak bisa dikembalikan.')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn-act bg-rose-50 text-rose-600 hover:bg-rose-100" title="Hapus barang ini">
+                                                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 7h12M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-7 0v12a1 1 0 001 1h6a1 1 0 001-1V7"/>
+                                                </svg>
+                                                Hapus
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            @endif
+                        </tr>
+                    @endforeach
+                </tbody>
+                <tfoot>
+                    <tr>
+                        {{-- 4 kolom sebelum Jumlah (#, Kode, Nama, Kemasan). --}}
+                        <td colspan="4" class="angka-label border-t-2 border-slate-200 text-right">
+                            Total Jumlah Barang
+                        </td>
+                        <td class="border-t-2 border-slate-200 text-right"><span class="angka-total">{{ number_format($totalJumlah) }}</span></td>
+                        {{-- Sisa: Asal Penyimpanan, Keterangan (+ Aksi kalau ada). --}}
+                        <td class="border-t-2 border-slate-200" colspan="{{ $bisaAksi ? 3 : 2 }}"></td>
+                    </tr>
+                </tfoot>
+            </table>
         </div>
     </details>
 </div>

@@ -13,7 +13,7 @@
 {{-- Kepala surat --}}
 <div class="form-card">
     <div class="form-card-head">
-        <div class="stat-icon bg-gradient-to-br from-blue-500 to-blue-600">
+        <div class="stat-icon bg-blue-600">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -57,7 +57,7 @@
 {{-- Barang yang dikirim --}}
 <div class="form-card">
     <div class="form-card-head">
-        <div class="stat-icon bg-gradient-to-br from-emerald-400 to-emerald-600">
+        <div class="stat-icon bg-emerald-600">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
@@ -127,7 +127,7 @@
              bukan surat terpisah - hanya salah satu barisnya yang diedit. --}}
         <div class="form-card">
             <div class="form-card-head">
-                <div class="stat-icon bg-gradient-to-br from-slate-700 to-slate-900 text-white">
+                <div class="stat-icon bg-slate-800 text-white">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -158,7 +158,7 @@
 {{-- Bukti foto --}}
 <div class="form-card">
     <div class="form-card-head">
-        <div class="stat-icon bg-gradient-to-br from-violet-500 to-fuchsia-500">
+        <div class="stat-icon bg-violet-600">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M4 16.5V5a2 2 0 0 1 2-2h8.586A2 2 0 0 1 16 3.586L20.414 8A2 2 0 0 1 21 9.414V19a2 2 0 0 1-2 2H8m-4-4 4 4m0-4v4"/>
@@ -173,7 +173,7 @@
     <div class="p-4 sm:p-5">
         @isset($data['foto_print'])
             @if ($data['foto_print'])
-                <div class="mb-4 flex flex-col gap-3 rounded-xl border border-blue-100 bg-blue-50/50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="mb-4 flex flex-col gap-3 rounded-lg border border-blue-100 bg-blue-50/50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <div class="flex items-center gap-3">
                         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-white text-blue-600">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -198,7 +198,7 @@
         @endisset
 
         <label for="foto_print"
-               class="group flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300/80 bg-white/50 px-6 py-8 text-center transition hover:border-blue-400 hover:bg-white">
+               class="group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300/80 bg-white/50 px-6 py-8 text-center transition hover:border-blue-400 hover:bg-white">
             <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm ring-1 ring-slate-200 transition-colors group-hover:text-blue-600">
                 <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16V4m0 0L8 8m4-4 4 4M5 20h14"/>

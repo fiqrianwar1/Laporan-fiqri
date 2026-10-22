@@ -19,8 +19,7 @@
         }
 
         .banner {
-            background: #1d4ed8;
-            background-image: linear-gradient(120deg, #1e40af 0%, #1d4ed8 55%, #2563eb 100%);
+            background: #0b4f44;
             color: #fff;
             padding: 16px 26px 15px;
             margin: 0 -26px 0;
@@ -53,7 +52,7 @@
 
         .logo .inisial {
             display: block;
-            color: #1d4ed8;
+            color: #0b4f44;
             font-size: 11px;
             font-weight: 700;
             line-height: 38px;
@@ -64,7 +63,7 @@
             font-size: 10px;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            color: #bfdbfe;
+            color: #b0d8cf;
             margin: 0 0 3px;
             font-weight: 700;
         }
@@ -77,7 +76,7 @@
 
         .banner .subtitle {
             font-size: 9px;
-            color: #dbeafe;
+            color: #d6ebe6;
             margin: 0;
         }
 
@@ -85,7 +84,7 @@
         .banner .periode {
             text-align: right;
             font-size: 8px;
-            color: #bfdbfe;
+            color: #b0d8cf;
             line-height: 1.5;
             white-space: nowrap;
         }
@@ -99,7 +98,7 @@
 
         .banner-accent {
             height: 5px;
-            background-image: linear-gradient(90deg, #f59e0b 0%, #f59e0b 35%, #fbbf24 100%);
+            background-image: linear-gradient(90deg, #f26a21 0%, #f26a21 35%, #f5b82e 100%);
             margin: 0 -26px 16px;
         }
 
@@ -120,7 +119,7 @@
         .meta .badge {
             display: inline-block;
             background: #eef2ff;
-            color: #1d4ed8;
+            color: #0b4f44;
             font-weight: 700;
             padding: 3px 9px;
             border-radius: 10px;
@@ -146,7 +145,7 @@
             border-top: 3px solid #cbd5e1;
         }
 
-        .summary .card-blue { background: #eff6ff; border: 1px solid #bfdbfe; border-top: 3px solid #2563eb; }
+        .summary .card-blue { background: #eef6f4; border: 1px solid #b0d8cf; border-top: 3px solid #0b5f52; }
         .summary .card-amber { background: #fffbeb; border: 1px solid #fde68a; border-top: 3px solid #d97706; }
         .summary .card-green { background: #ecfdf5; border: 1px solid #a7f3d0; border-top: 3px solid #059669; }
 
@@ -163,7 +162,7 @@
             margin-bottom: 6px;
         }
 
-        .icon-blue { background: #2563eb; }
+        .icon-blue { background: #0b5f52; }
         .icon-amber { background: #d97706; }
         .icon-green { background: #059669; }
 
@@ -200,7 +199,7 @@
         }
 
         table.data th {
-            background: #1d4ed8;
+            background: #0b4f44;
             color: #fff;
             text-transform: uppercase;
             font-size: 7px;
@@ -210,7 +209,7 @@
 
         table.data td { font-size: 8px; }
 
-        table.data tbody tr:nth-child(even) td { background: #f5f8ff; }
+        table.data tbody tr:nth-child(even) td { background: #f4f8f6; }
 
         .col-no   { width: 5%;  }
         .col-qty  { width: 9%;  }
@@ -238,15 +237,15 @@
         }
 
         .nota-head {
-            background: #eff6ff;
-            border-bottom: 1px solid #bfdbfe;
+            background: #eef6f4;
+            border-bottom: 1px solid #b0d8cf;
             padding: 6px 9px;
         }
 
         .nota-head .nomor {
             font-size: 9.5px;
             font-weight: 700;
-            color: #1e3a8a;
+            color: #062e28;
         }
 
         .nota-head .info {
@@ -285,7 +284,7 @@
             vertical-align: middle;
         }
 
-        table.items tbody tr:nth-child(even) td { background: #fafcff; }
+        table.items tbody tr:nth-child(even) td { background: #f6faf8; }
 
         table.items tr:last-child td { border-bottom: 0; }
 
@@ -372,7 +371,7 @@
            jadi Banjarmasin & Palangka tidak tercampur dalam satu deretan. */
         .bagian {
             margin: 14px 0 9px;
-            border-left: 4px solid #1d4ed8;
+            border-left: 4px solid #0b4f44;
             background: #f1f5f9;
             padding: 7px 12px;
             page-break-after: avoid;
@@ -381,7 +380,7 @@
         .bagian .nama {
             font-size: 11.5px;
             font-weight: 700;
-            color: #1e3a8a;
+            color: #062e28;
             /* Tanpa letter-spacing: huruf terakhir ("Palangka Raya") sempat
                terpotong saat dicetak DomPDF. */
             letter-spacing: 0;
@@ -408,16 +407,16 @@
             color: #1e293b;
             font-size: 8.5px;
             padding: 6px;
-            border-top: 2px solid #1d4ed8;
+            border-top: 2px solid #0b4f44;
             border-bottom: 1px solid #d7dee8;
         }
 
         /* Kotak total keseluruhan (gabungan semua cabang). */
         .grand {
             margin-top: 14px;
-            border: 2px solid #1d4ed8;
+            border: 2px solid #0b4f44;
             border-radius: 8px;
-            background: #eff6ff;
+            background: #eef6f4;
             padding: 10px 14px;
         }
 
@@ -428,7 +427,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .5px;
-            color: #1e40af;
+            color: #083d35;
         }
 
         .grand .angka {
@@ -446,7 +445,7 @@
 
         .nomor-bagian {
             display: inline-block;
-            background: #1d4ed8;
+            background: #0b4f44;
             color: #fff;
             font-weight: 700;
             font-size: 7.5px;

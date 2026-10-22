@@ -4,6 +4,11 @@
 
 @section('content')
     @php
+        $aksenKartu = [
+            'bg-blue-600' => '#0b5f52', 'bg-orange-500' => '#f26a21', 'bg-indigo-600' => '#3340c9',
+            'bg-emerald-600' => '#059669', 'bg-violet-600' => '#7c3aed', 'bg-rose-600' => '#e11d48',
+            'bg-sky-600' => '#0284c7', 'bg-slate-800' => '#1f2d29',
+        ];
         use App\Support\Cabang;
 
         // Kartu statistik disusun di sini supaya markup-nya sama persis
@@ -13,7 +18,7 @@
                 'label' => 'Total Pekerjaan',
                 'nilai' => number_format($jumlahBaris),
                 'sub'   => 'baris laporan harian periode ini',
-                'warna' => 'from-blue-500 to-blue-600',
+                'warna' => 'bg-blue-600',
                 'glow'  => 'bg-blue-500/10',
                 'icon'  => 'M9 17V7m6 10V7M4 4h16v16H4z',
             ],
@@ -21,7 +26,7 @@
                 'label' => 'Total Volume',
                 'nilai' => number_format($totalVolume) . ' cc',
                 'sub'   => 'pemakaian bahan oplosan',
-                'warna' => 'from-amber-400 to-orange-500',
+                'warna' => 'bg-orange-500',
                 'glow'  => 'bg-amber-500/10',
                 'icon'  => 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2',
             ],
@@ -31,7 +36,7 @@
                 'sub'   => $totalDurasi > 0
                     ? number_format($totalDurasi / 60, 1) . ' jam kerja oplos tercatat'
                     : 'durasi jam belum diisi',
-                'warna' => 'from-violet-500 to-fuchsia-600',
+                'warna' => 'bg-violet-600',
                 'glow'  => 'bg-violet-500/10',
                 'icon'  => 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
             ],
@@ -40,7 +45,7 @@
                 'label' => 'Matching Sama',
                 'nilai' => $persenSama . '%',
                 'sub'   => number_format($jumlahSama) . ' dari ' . number_format($jumlahBaris) . ' pekerjaan',
-                'warna' => 'from-emerald-400 to-emerald-600',
+                'warna' => 'bg-emerald-600',
                 'glow'  => 'bg-emerald-500/10',
                 'icon'  => 'M5 13l4 4L19 7',
             ],
@@ -49,17 +54,15 @@
 
     <div class="space-y-5">
         {{-- ================= HEADER ================= --}}
-        <div class="page-head">
-            <div>
-                <div class="pill pill-emerald mb-2">
-                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600"></span>
-                    Mode Pantau
+        <div class="hero-dash">
+            <div class="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div class="min-w-0">
+                    <p class="hero-meta">Mode Pantau &middot; {{ now()->locale('id')->translatedFormat('l, j F Y') }}</p>
+                    <h1 class="hero-title">Laporan Harian (Pantau)</h1>
+                    <p class="hero-sub">Periksa mutu kerja oplosan harian: hasil matching warna, lama pengerjaan, dan unit yang perlu ditelusuri. Tanpa aksi ubah data.</p>
                 </div>
-                <h1 class="page-title">Laporan Harian (Pantau)</h1>
-                <p class="page-sub">Periksa mutu kerja oplosan harian: hasil matching warna, lama pengerjaan, dan unit yang perlu ditelusuri. Tanpa aksi ubah data.</p>
-            </div>
 
-            <div class="page-actions">
+                <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('laporan-harian.pdf', request()->query()) }}" class="btn btn-outline btn-sm">
                     <svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -73,16 +76,20 @@
                     </svg>
                     Dashboard
                 </a>
+            
+                </div>
+            </div>
+            <div class="kipas-hero" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
         </div>
 
         {{-- ================= STATISTIK ================= --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             @foreach ($statistik as $kartu)
-                <div class="stat-card">
-                    <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full {{ $kartu['glow'] }} blur-2xl transition-all"></div>
+                <div class="stat-card" style="--k: {{ $aksenKartu[$kartu['warna']] ?? '#d3ded8' }}">
                     <div class="relative z-10 flex items-start gap-3.5">
-                        <div class="stat-icon bg-gradient-to-br {{ $kartu['warna'] }}">
+                        <div class="stat-icon {{ $kartu['warna'] }}">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $kartu['icon'] }}"/>
                             </svg>
@@ -102,7 +109,7 @@
             <div class="card overflow-hidden">
                 <div class="card-head flex">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white shadow-md shadow-rose-500/30">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-600 text-white">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                       d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
@@ -125,7 +132,7 @@
                             ][$item->hasil_matching] ?? 'pill-slate';
                         @endphp
                         <li class="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-rose-50/40 sm:px-5">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
+                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-rose-50 text-rose-600">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01"/>
                                 </svg>
@@ -158,7 +165,7 @@
             <div class="card overflow-hidden">
                 <div class="card-head flex">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/25">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-white">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13m-18 0v5a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-5m-18 0h18M7 16h.01M17 16h.01"/>
                             </svg>
@@ -203,7 +210,7 @@
             <div class="card overflow-hidden">
                 <div class="card-head flex">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/25">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-white">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
                             </svg>
@@ -219,8 +226,7 @@
                 <div class="grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5">
                     @foreach ($perCabang as $c)
                         @php $persen = round(($c['volume'] / $totalVolumeAman) * 100); @endphp
-                        <div class="group relative overflow-hidden rounded-2xl border-slate-200/70 bg-gradient-to-br from-white to-slate-50/80 p-4 transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-lg">
-                            <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-emerald-500/5 blur-2xl transition group-hover:bg-emerald-500/10"></div>
+                        <div class="group relative overflow-hidden rounded-xl border border-slate-300 bg-white p-4 transition hover:border-emerald-200 hover:shadow-lg">
                             <div class="relative z-10">
                                 <div class="flex items-start justify-between gap-3">
                                     <div class="min-w-0">
@@ -235,7 +241,7 @@
                                 </p>
 
                                 <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                                    <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-600"
+                                    <div class="h-full rounded-full bg-emerald-600"
                                          style="width: {{ max($persen, 2) }}%"></div>
                                 </div>
                             </div>
@@ -249,7 +255,7 @@
         <div class="card overflow-hidden">
             <div class="card-head flex">
                 <div class="flex items-center gap-3">
-                    <div class="icon-badge bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/20">
+                    <div class="icon-badge bg-slate-800 text-white">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-.293.707L15 12.414V19l-6 3v-9.586L3.293 6.707A1 1 0 0 1 3 6V4Z"/>
@@ -343,7 +349,7 @@
             @if ($hari->isEmpty())
                 <div class="px-6 py-14">
                     <div class="mx-auto flex max-w-sm flex-col items-center text-center">
-                        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 shadow-inner">
+                        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-slate-100 text-slate-400 shadow-inner">
                             <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/>
@@ -365,9 +371,9 @@
                             $platHari = $blok['items']->pluck('plat_nomor')->filter()->unique()->values();
                             $cabangHari = $blok['items']->pluck('cabang_area')->filter()->unique()->values();
                         @endphp
-                        <div class="bg-white/70 transition hover:bg-white">
+                        <div class="bg-white transition hover:bg-white">
                             <div class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5">
-                                <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/25">
+                                <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg bg-slate-800 text-white">
                                     <span class="text-base font-extrabold leading-none">{{ $blok['tanggal']?->format('d') ?? '—' }}</span>
                                     <span class="text-[9px] font-semibold uppercase leading-tight">{{ $blok['tanggal']?->translatedFormat('M') }}</span>
                                 </div>
@@ -424,7 +430,7 @@
                                                 <div class="min-w-0 flex-1">
                                                     <div class="flex flex-wrap items-center gap-2">
                                                         <span class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
-                                                            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-slate-700 to-slate-900 text-[11px] font-bold text-white">
+                                                            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-800 text-[11px] font-bold text-white">
                                                                 {{ $item->plat_nomor ? strtoupper(substr($item->plat_nomor, 0, 3)) : '—' }}
                                                             </span>
                                                             {{ $item->plat_nomor }}

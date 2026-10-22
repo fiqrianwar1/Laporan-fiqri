@@ -5,11 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Laporan') · Warna Tanjung Jaya</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Outfit', sans-serif;
-            background: linear-gradient(135deg, #f6f8fb 0%, #e5ebf4 100%);
+            font-family: 'Hanken Grotesk', sans-serif;
+            background: #eef3ef;
             min-height: 100vh;
         }
         [x-cloak] { display: none !important; }
@@ -74,11 +76,11 @@
 @endphp
 <body class="app-bg text-slate-800">
     {{-- Indikator progres baca halaman --}}
-    <div id="scroll-progress" class="fixed inset-x-0 top-0 z-[60] h-0.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-violet-500 transition-[width] duration-150"></div>
+    <div id="scroll-progress" class="fixed inset-x-0 top-0 z-[60] h-0.5 bg-orange-500 transition-[width] duration-150"></div>
 
     {{-- ================= SIDEBAR (desktop / layar lebar) ================= --}}
     <aside id="app-sidebar"
-           class="fixed inset-y-0 left-0 z-50 hidden w-72 flex-col border-r border-white/60 glass-panel lg:flex">
+           class="fixed inset-y-0 left-0 z-50 hidden w-72 flex-col border-r border-slate-200 glass-panel lg:flex">
 
         {{-- Brand + tombol buka/tutup sidebar.
              tombol TIDAK dibungkus .side-full supaya tetap kelihatan
@@ -86,7 +88,7 @@
              membesarkannya lagi). --}}
         <div class="sidebar-head flex shrink-0 items-center gap-3 px-4 py-4">
             @php $logoSidebar = \App\Support\Logo::ada() ? asset('images/' . basename(\App\Support\Logo::path())) : null; @endphp
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white p-1 shadow-lg shadow-blue-500/30 ring-1 ring-blue-100"
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1 ring-1 ring-blue-100"
                  title="Warna Tanjung Jaya">
                 @if ($logoSidebar)
                     <img src="{{ $logoSidebar }}" alt="Logo WTJ" class="h-full w-full object-contain">
@@ -95,11 +97,11 @@
                 @endif
             </div>
             <div class="side-full min-w-0 flex-1">
-                <p class="truncate text-sm font-bold leading-tight tracking-tight text-slate-900">Warna Tanjung Jaya</p>
+                <p class="truncate font-display text-sm font-extrabold leading-tight tracking-tight text-slate-900">Warna Tanjung Jaya</p>
                 <p class="truncate text-xs font-medium text-slate-500">Laporan Fiqri</p>
             </div>
             <button type="button" id="sidebar-toggle"
-                    class="js-only inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-slate-200/70 bg-white/70 text-slate-500 transition hover:bg-white hover:text-slate-800"
+                    class="js-only inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-500 transition hover:bg-white hover:text-slate-800"
                     data-sidebar-toggle
                     title="Tutup / buka sidebar" aria-label="Tutup atau buka sidebar">
                 <svg class="icon-collapse h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,9 +113,14 @@
             </button>
         </div>
 
+        {{-- Kipas warna: hiasan, hanya tampil saat sidebar terbuka --}}
+        <div class="side-full kipas-mini" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
         {{-- Tombol buka (mode kecil/rail). Hanya muncul saat sidebar dikecilkan. --}}
         <button type="button" data-sidebar-toggle id="sidebar-expand"
-                class="js-only hidden shrink-0 items-center justify-center rounded-xl border-slate-200/70 bg-white/70 text-slate-500 transition hover:bg-white hover:text-blue-700"
+                class="js-only hidden shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-500 transition hover:bg-white hover:text-blue-700"
                 title="Besarkan sidebar" aria-label="Besarkan sidebar">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
@@ -123,7 +130,7 @@
         {{-- Tombol pencarian (Ctrl + K) --}}
         <div class="side-full shrink-0 px-4">
             <button type="button" data-palette-open
-                    class="flex w-full items-center gap-2 rounded-xl border-slate-200/70 bg-white/70 px-3 py-2.5 text-sm text-slate-500 transition hover:border-slate-300 hover:bg-white">
+                    class="flex w-full items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-500 transition hover:border-slate-300 hover:bg-white">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/>
                 </svg>
@@ -134,12 +141,12 @@
 
         {{-- Menu utama --}}
         <nav class="mt-4 min-h-0 flex-1 space-y-1.5 overflow-y-auto overflow-x-hidden px-3">
-            <p class="side-full px-3 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Menu</p>
+            <p class="side-full px-3 pb-1 text-[10px] font-bold text-slate-400">Menu</p>
             @foreach ($menuUtama as $item)
                 <a href="{{ route($item['route']) }}"
                    title="{{ $item['label'] }}"
-                   class="side-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 hover:bg-white/80 hover:text-slate-900 {{ $item['aktif'] ? 'active' : '' }}">
-                    <span class="menu-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $item['aktif'] ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30' : 'bg-slate-100 text-slate-500' }}">
+                   class="side-link flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-semibold text-slate-600 hover:bg-white hover:text-slate-900 {{ $item['aktif'] ? 'active' : '' }}">
+                    <span class="menu-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $item['aktif'] ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500' }}">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}"/>
                         </svg>
@@ -151,13 +158,13 @@
                 </a>
             @endforeach
             @if ($bolehIsi)
-                <p class="side-full px-3 pt-4 pb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Aksi cepat</p>
+                <p class="side-full px-3 pt-4 pb-1 text-[10px] font-bold text-slate-400">Aksi cepat</p>
 
                 {{-- Versi penuh: 2 kolom supaya tetap rapi walau sidebar pas-pasan --}}
                 <div class="side-full grid-cols-2 gap-2">
                     @foreach ($aksiCepat as $item)
                         <a href="{{ route($item['route']) }}" title="{{ $item['label'] }}"
-                           class="group flex-col gap-2 rounded-xl border-slate-200/70 bg-white/85 p-2.5 text-left text-[11px] font-semibold leading-tight text-slate-600 transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/60 hover:text-blue-700 hover:shadow-sm">
+                           class="group flex-col gap-2 rounded-lg border border-slate-300 bg-white p-2.5 text-left text-[11px] font-semibold leading-tight text-slate-600 transition hover:-translate-y-0.5 hover:border-blue-200 hover:bg-blue-50/60 hover:text-blue-700 hover:shadow-sm">
                             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-{{ $item['accent'] }}-50 text-{{ $item['accent'] }}-600 ring-1 ring-{{ $item['accent'] }}-100 transition group-hover:bg-{{ $item['accent'] }}-100">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}"/>
@@ -171,7 +178,7 @@
                 {{-- Versi rail: ikon saja, sejajar dengan menu di atasnya --}}
                 @foreach ($aksiCepat as $item)
                     <a href="{{ route($item['route']) }}" title="{{ $item['label'] }}"
-                       class="side-rail hidden items-center justify-center rounded-xl px-3 py-2.5 text-{{ $item['accent'] }}-600 transition hover:bg-white/80">
+                       class="side-rail hidden items-center justify-center rounded-lg px-3 py-2.5 text-{{ $item['accent'] }}-600 transition hover:bg-white">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-{{ $item['accent'] }}-50 ring-1 ring-{{ $item['accent'] }}-100">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}"/>
@@ -186,15 +193,15 @@
         @auth
             {{-- Versi penuh --}}
             <div class="side-full mt-auto shrink-0 p-3">
-            <div class="side-user rounded-2xl border-white/70 bg-white/85 p-3 shadow-sm">
+            <div class="side-user rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
                 <div class="relative z-10 flex items-center gap-3">
-                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-md shadow-blue-500/30">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
                         {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </div>
                     <div class="min-w-0 flex-1">
                         <p class="truncate text-sm font-bold text-slate-800">{{ auth()->user()->name }}</p>
-                        <p class="inline-flex items-center gap-1 text-[11px] font-semibold {{ $bolehIsi ? 'text-blue-600' : 'text-emerald-600' }}">
-                            <span class="h-1.5 w-1.5 rounded-full {{ $bolehIsi ? 'bg-blue-500' : 'bg-emerald-500' }}"></span>
+                        <p class="inline-flex items-center gap-1 text-[11px] font-semibold {{ $bolehIsi ? 'text-orange-600' : 'text-indigo-600' }}">
+                            <span class="h-1.5 w-1.5 rounded-full {{ $bolehIsi ? 'bg-orange-500' : 'bg-indigo-500' }}"></span>
                             {{ $bolehIsi ? 'Bisa isi laporan' : 'Hanya lihat laporan' }}
                         </p>
                     </div>
@@ -202,7 +209,7 @@
                 <form method="POST" action="{{ route('logout') }}" class="relative z-10 mt-3">
                     @csrf
                     <button type="submit"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600">
+                            class="flex w-full items-center justify-center gap-2 rounded-lg border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                         </svg>
@@ -217,20 +224,20 @@
                  saling tarik dan kartu user jadi terpotong. --}}
             <div class="side-rail mt-auto hidden shrink-0 flex-col items-center gap-2 px-3 py-3">
                 <button type="button" data-palette-open
-                        class="flex h-9 w-9 items-center justify-center rounded-xl border-slate-200/70 bg-white/70 text-slate-500 transition hover:bg-white hover:text-blue-700"
+                        class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-500 transition hover:bg-white hover:text-blue-700"
                         title="Cari menu (Ctrl + K)" aria-label="Cari menu">
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/>
                     </svg>
                 </button>
-                <div class="ring-2 ring-blue-500/20 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-md shadow-blue-500/30"
+                <div class="ring-2 ring-blue-500/20 flex h-10 w-10 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white"
                      title="{{ auth()->user()->name }} · {{ $bolehIsi ? 'Bikin Laporan' : 'Cek Laporan' }}">
                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
-                            class="flex h-9 w-9 items-center justify-center rounded-xl border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                            class="flex h-9 w-9 items-center justify-center rounded-lg border-slate-200 bg-white text-slate-500 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                             title="Keluar" aria-label="Keluar">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
@@ -244,12 +251,12 @@
     {{-- ================= TOPBAR ================= --}}
     {{-- Padding kiri topbar ditangani #app-topbar (lihat CSS .is-collapsed),
          jangan ditambah utility lain supaya tidak menumpuk. --}}
-    <nav id="app-topbar" class="sticky top-0 z-40 border-b border-white/60 glass-panel lg:pl-72">
+    <nav id="app-topbar" class="sticky top-0 z-40 border-b border-slate-200 glass-panel lg:pl-72">
         <div class="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:h-18">
             {{-- Brand: di desktop disembunyikan karena sudah ada di sidebar --}}
             <div class="wtj-mobile-only flex min-w-0 items-center gap-3">
                 @php $logoTopbar = \App\Support\Logo::ada() ? asset('images/' . basename(\App\Support\Logo::path())) : null; @endphp
-                <div class="ring-2 ring-blue-500/20 flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-lg shadow-blue-500/30">
+                <div class="ring-2 ring-blue-500/20 flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-white p-1">
                     @if ($logoTopbar)
                         <img src="{{ $logoTopbar }}" alt="Logo WTJ" class="h-full w-full object-contain">
                     @else
@@ -267,7 +274,7 @@
                 <div class="wtj-mobile-only flex items-center gap-2">
                     {{-- Cari menu --}}
                     <button type="button" data-palette-open
-                            class="js-only inline-flex h-10 w-10 items-center justify-center rounded-xl border-slate-200/70 bg-white/70 text-slate-500 transition hover:bg-white hover:text-slate-800 sm:w-auto sm:px-3"
+                            class="js-only inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-500 transition hover:bg-white hover:text-slate-800 sm:w-auto sm:px-3"
                             aria-label="Cari menu">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/>
@@ -279,14 +286,14 @@
                 @auth
                     {{-- Info user: hanya sampai tablet, karena di desktop
                          sudah ditampilkan di kartu dalam sidebar. --}}
-                    <div class="wtj-mobile-only hidden items-center gap-3 rounded-xl border-white/70 bg-white/70 px-3 py-2 sm:flex">
+                    <div class="wtj-mobile-only hidden items-center gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 sm:flex">
                         <div class="text-right">
                             <p class="text-sm font-semibold leading-tight text-slate-800">{{ auth()->user()->name }}</p>
-                            <p class="text-[11px] font-bold uppercase tracking-wide {{ $bolehIsi ? 'text-blue-600' : 'text-emerald-600' }}">
+                            <p class="text-[11px] font-bold {{ $bolehIsi ? 'text-orange-600' : 'text-indigo-600' }}">
                                 {{ $bolehIsi ? 'Mode Isi' : 'Mode Lihat' }}
                             </p>
                         </div>
-                        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-md shadow-blue-500/30">
+                        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
                             {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                         </div>
                     </div>
@@ -300,7 +307,7 @@
                     <form method="POST" action="{{ route('logout') }}" class="wtj-mobile-only block">
                         @csrf
                         <button type="submit"
-                                class="inline-flex h-10 w-10 items-center justify-center rounded-xl border-slate-200 bg-white/70 text-slate-500 transition-all duration-300 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border-slate-200 bg-white text-slate-500 transition-all duration-300 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
                                 title="Keluar" aria-label="Keluar">
                             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
@@ -310,7 +317,7 @@
                 @endauth
                 {{-- Tombol menu (mobile / tablet) --}}
                 <button type="button" data-sheet-open
-                        class="js-only inline-flex h-10 w-10 items-center justify-center rounded-xl border-slate-200/70 bg-white/70 text-slate-600 transition hover:bg-white wtj-mobile-only"
+                        class="js-only inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 transition hover:bg-white wtj-mobile-only"
                         aria-label="Buka menu">
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -322,30 +329,30 @@
 
     {{-- ================= LEMBAR MENU (tablet & HP) ================= --}}
     <div id="menu-sheet" class="js-only sheet-closed fixed inset-0 z-[70] lg:hidden">
-        <div data-sheet-close class="sheet-backdrop absolute inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
+        <div data-sheet-close class="sheet-backdrop absolute inset-0 bg-slate-900/40"></div>
 
-        <div class="sheet-panel absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl border-t border-white/70 bg-white/95 p-4 pb-6 shadow-2xl backdrop-blur-xl">
+        <div class="sheet-panel absolute inset-x-0 bottom-0 max-h-[88vh] overflow-y-auto rounded-t-3xl border-t border-slate-200 bg-white p-4 pb-6 shadow-2xl">
             <div class="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200"></div>
 
             @auth
-                <div class="flex items-center gap-3 rounded-2xl border-slate-200/70 bg-slate-50/80 p-3">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-md shadow-blue-500/30">
+                <div class="flex items-center gap-3 rounded-xl border border-slate-300 bg-slate-50/80 p-3">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-full bg-blue-700 text-sm font-bold text-white">
                         {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                     </div>
                     <div class="min-w-0">
                         <p class="truncate text-sm font-bold text-slate-800">{{ auth()->user()->name }}</p>
-                        <p class="text-[11px] font-bold uppercase tracking-wide {{ $bolehIsi ? 'text-blue-600' : 'text-emerald-600' }}">
+                        <p class="text-[11px] font-bold {{ $bolehIsi ? 'text-orange-600' : 'text-indigo-600' }}">
                             {{ $bolehIsi ? 'Mode Isi' : 'Mode Lihat' }}
                         </p>
                     </div>
                 </div>
             @endauth
-            <p class="mt-4 px-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Menu</p>
+            <p class="mt-4 px-1 text-[10px] font-bold text-slate-400">Menu</p>
             <div class="mt-1 grid gap-1.5">
                 @foreach ($menuUtama as $item)
                     <a href="{{ route($item['route']) }}"
-                       class="flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold transition {{ $item['aktif'] ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
-                        <span class="flex h-10 w-10 items-center justify-center rounded-xl {{ $item['aktif'] ? 'bg-blue-600 text-white shadow-md shadow-blue-500/30' : 'bg-slate-100 text-slate-500' }}">
+                       class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition {{ $item['aktif'] ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-50' }}">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-lg {{ $item['aktif'] ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500' }}">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}"/>
                             </svg>
@@ -359,11 +366,11 @@
             </div>
 
             @if ($bolehIsi)
-                <p class="mt-4 px-1 text-[10px] font-bold uppercase tracking-widest text-slate-400">Aksi cepat</p>
+                <p class="mt-4 px-1 text-[10px] font-bold text-slate-400">Aksi cepat</p>
                 <div class="mt-1 grid-cols-2 gap-2">
                     @foreach ($aksiCepat as $item)
                         <a href="{{ route($item['route']) }}"
-                           class="flex flex-col items-start gap-2 rounded-2xl border-slate-200/70 bg-white p-3 text-left text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700">
+                           class="flex flex-col items-start gap-2 rounded-xl border border-slate-300 bg-white p-3 text-left text-xs font-semibold text-slate-600 transition hover:border-blue-200 hover:bg-blue-50/50 hover:text-blue-700">
                             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}"/>
@@ -378,7 +385,7 @@
                 <form method="POST" action="{{ route('logout') }}" class="mt-4">
                     @csrf
                     <button type="submit"
-                            class="flex w-full items-center justify-center gap-2 rounded-xl border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-rose-600 transition-all duration-300 hover:border-rose-200 hover:bg-rose-50">
+                            class="flex w-full items-center justify-center gap-2 rounded-lg border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-rose-600 transition-all duration-300 hover:border-rose-200 hover:bg-rose-50">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                         </svg>
@@ -398,7 +405,7 @@
         <main class="mx-auto w-full max-w-7xl px-4 pt-5 sm:px-6 lg:px-8 lg:pt-8">
             <div class="pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] lg:pb-12">
                 @if (session('success'))
-                    <div data-toast class="animate-slide-down mb-5 flex items-center gap-3 rounded-2xl border-emerald-500/20 bg-emerald-500/10 px-4 py-3.5 text-emerald-700 shadow-sm backdrop-blur-sm sm:px-5">
+                    <div data-toast class="animate-slide-down mb-5 flex items-center gap-3 rounded-xl border-emerald-500/20 bg-emerald-500/10 px-4 py-3.5 text-emerald-700 shadow-sm sm:px-5">
                         <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500/20">
                             <svg class="h-5 w-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
@@ -424,9 +431,9 @@
                         {{-- Banner sapaan: menyatu dengan konten (tanpa bayangan
                              mengambang) supaya hierarkinya jelas: banner dulu,
                              baru kartu-kartu isi di bawahnya. --}}
-                        <div class="mb-5 flex flex-col gap-3 rounded-2xl border border-white/70 bg-white/80 px-4 py-3.5 backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                        <div class="mb-5 flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                             <div class="flex min-w-0 flex-1 items-center gap-3">
-                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold text-white shadow-md shadow-blue-500/30">
+                                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-sm font-bold text-white">
                                     {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                                 </div>
                                 <div class="min-w-0">
@@ -436,7 +443,7 @@
                                     <p class="truncate text-xs text-slate-500">
                                         {{ $tglAktif->translatedFormat('l, d F Y') }}
                                         <span class="mx-1 text-slate-300">•</span>
-                                        <span class="font-semibold {{ $bolehIsi ? 'text-blue-600' : 'text-emerald-600' }}">
+                                        <span class="font-semibold {{ $bolehIsi ? 'text-orange-600' : 'text-indigo-600' }}">
                                             {{ $bolehIsi ? 'Mode isi: bisa tambah, ubah, hapus' : 'Mode lihat: hanya baca data' }}
                                         </span>
                                     </p>
@@ -490,13 +497,13 @@
 @auth
     {{-- Label pendek: nama menu ditulis ulang supaya muat satu baris
          ("Dashboard" jadi "Beranda", dsb). --}}
-    <nav class="bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-white/70 glass-panel lg:hidden">
+    <nav class="bottom-nav fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 glass-panel lg:hidden">
         <div class="mx-auto flex max-w-lg items-stretch justify-around">
             @foreach ($menuUtama as $item)
                 <a href="{{ route($item['route']) }}"
                    title="{{ $item['label'] }}"
                    class="bottom-link flex flex-1 flex-col items-center gap-1 px-2 py-2.5 text-[11px] font-semibold {{ $item['aktif'] ? 'active text-blue-700' : 'text-slate-500' }}">
-                    <span class="bottom-icon flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300 {{ $item['aktif'] ? '' : 'text-slate-500' }}">
+                    <span class="bottom-icon flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-300 {{ $item['aktif'] ? '' : 'text-slate-500' }}">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $item['icon'] }}"/>
                         </svg>
@@ -506,7 +513,7 @@
             @endforeach
             <button type="button" data-sheet-open
                     class="flex flex-1 flex-col items-center gap-1 px-2 py-2.5 text-[11px] font-semibold text-slate-500">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-300">
+                <span class="flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-300">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -518,8 +525,8 @@
 @endauth
 {{-- ================= COMMAND PALETTE ================= --}}
 <div id="command-palette" class="js-only palette-closed fixed inset-0 z-[80] items-start justify-center px-4 pt-[12vh]">
-    <div data-palette-close class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-lg overflow-hidden rounded-2xl border-white/70 bg-white/95 shadow-2xl backdrop-blur-xl">
+    <div data-palette-close class="absolute inset-0 bg-slate-900/40"></div>
+    <div class="relative w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
         <div class="flex items-center gap-3 border-b border-slate-100 px-4 py-3">
             <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/>
@@ -644,7 +651,7 @@
 
                                 paletteList.innerHTML = hasil.map(item => `
                                     <a href="${item.url}" ${item.post ? 'data-post="1"' : ''}
-                                       class="flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-700">
+                                       class="flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-blue-50 hover:text-blue-700">
                                         <span class="min-w-0">
                                             <span class="block truncate font-semibold">${item.label}</span>
                                             <span class="block truncate text-xs text-slate-400">${item.sub}</span>

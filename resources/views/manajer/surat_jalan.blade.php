@@ -4,6 +4,11 @@
 
 @section('content')
     @php
+        $aksenKartu = [
+            'bg-blue-600' => '#0b5f52', 'bg-orange-500' => '#f26a21', 'bg-indigo-600' => '#3340c9',
+            'bg-emerald-600' => '#059669', 'bg-violet-600' => '#7c3aed', 'bg-rose-600' => '#e11d48',
+            'bg-sky-600' => '#0284c7', 'bg-slate-800' => '#1f2d29',
+        ];
         use App\Support\Cabang;
 
         // Kartu statistik disusun di sini supaya markup-nya sama persis
@@ -13,7 +18,7 @@
                 'label' => 'Total Surat',
                 'nilai' => number_format($jumlahSurat),
                 'sub'   => number_format($jumlahBaris) . ' barang keluar gudang',
-                'warna' => 'from-blue-500 to-blue-600',
+                'warna' => 'bg-blue-600',
                 'glow'  => 'bg-blue-500/10',
                 'icon'  => 'M9 17V7m6 10V7M4 4h16v16H4z',
             ],
@@ -21,7 +26,7 @@
                 'label' => 'Total Jumlah Dikirim',
                 'nilai' => number_format($totalJumlah),
                 'sub'   => 'rata-rata ' . number_format($rataPerSurat, 1) . ' per surat',
-                'warna' => 'from-amber-400 to-orange-500',
+                'warna' => 'bg-orange-500',
                 'glow'  => 'bg-amber-500/10',
                 'icon'  => 'M3 3v18h18M7 14l3-3 3 3 5-6',
             ],
@@ -29,7 +34,7 @@
                 'label' => 'Jenis Barang',
                 'nilai' => number_format($perBarang->count()),
                 'sub'   => 'barang berbeda yang dikirim',
-                'warna' => 'from-violet-500 to-fuchsia-600',
+                'warna' => 'bg-violet-600',
                 'glow'  => 'bg-violet-500/10',
                 'icon'  => 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
             ],
@@ -38,17 +43,15 @@
 
     <div class="space-y-5">
         {{-- ================= HEADER ================= --}}
-        <div class="page-head">
-            <div>
-                <div class="pill pill-emerald mb-2">
-                    <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600"></span>
-                    Mode Pantau
+        <div class="hero-dash">
+            <div class="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div class="min-w-0">
+                    <p class="hero-meta">Mode Pantau &middot; {{ now()->locale('id')->translatedFormat('l, j F Y') }}</p>
+                    <h1 class="hero-title">Surat Jalan (Pantau)</h1>
+                    <p class="hero-sub">Periksa barang keluar gudang: ke mana dikirim, barang apa, dan berapa jumlahnya. Tanpa aksi ubah data.</p>
                 </div>
-                <h1 class="page-title">Surat Jalan (Pantau)</h1>
-                <p class="page-sub">Periksa barang keluar gudang: ke mana dikirim, barang apa, dan berapa jumlahnya. Tanpa aksi ubah data.</p>
-            </div>
 
-            <div class="page-actions">
+                <div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('surat-jalan.pdf', request()->query()) }}" class="btn btn-outline btn-sm">
                     <svg class="h-4 w-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -62,16 +65,20 @@
                     </svg>
                     Dashboard
                 </a>
+            
+                </div>
+            </div>
+            <div class="kipas-hero" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
             </div>
         </div>
 
         {{-- ================= STATISTIK ================= --}}
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             @foreach ($statistik as $kartu)
-                <div class="stat-card">
-                    <div class="absolute -right-4 -top-4 h-24 w-24 rounded-full {{ $kartu['glow'] }} blur-2xl transition-all"></div>
+                <div class="stat-card" style="--k: {{ $aksenKartu[$kartu['warna']] ?? '#d3ded8' }}">
                     <div class="relative z-10 flex items-start gap-3.5">
-                        <div class="stat-icon bg-gradient-to-br {{ $kartu['warna'] }}">
+                        <div class="stat-icon {{ $kartu['warna'] }}">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $kartu['icon'] }}"/>
                             </svg>
@@ -91,7 +98,7 @@
             <div class="card overflow-hidden">
                 <div class="card-head flex">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/25">
+                        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-white">
                             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                             </svg>
@@ -128,7 +135,7 @@
         <div class="card overflow-hidden">
             <div class="card-head flex">
                 <div class="flex items-center gap-3">
-                    <div class="icon-badge bg-gradient-to-br from-slate-700 to-slate-900 text-white shadow-md shadow-slate-800/20">
+                    <div class="icon-badge bg-slate-800 text-white">
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                   d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a1 1 0 0 1-.293.707L15 12.414V19l-6 3v-9.586L3.293 6.707A1 1 0 0 1 3 6V4Z"/>
@@ -222,7 +229,7 @@
             @if ($surat->isEmpty())
                 <div class="px-6 py-14">
                     <div class="mx-auto flex max-w-sm flex-col items-center text-center">
-                        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 shadow-inner">
+                        <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-xl bg-slate-100 text-slate-400 shadow-inner">
                             <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                       d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/>

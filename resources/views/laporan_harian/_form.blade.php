@@ -13,7 +13,7 @@
 {{-- Identitas pekerjaan --}}
 <div class="form-card">
     <div class="form-card-head">
-        <div class="stat-icon bg-gradient-to-br from-blue-500 to-blue-600">
+        <div class="stat-icon bg-blue-600">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M9 3v2m6-2v2M4 8h16M6 6h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2z"/>
@@ -67,7 +67,7 @@
 {{-- Detail bahan & pekerjaan --}}
 <div class="form-card">
     <div class="form-card-head">
-        <div class="stat-icon bg-gradient-to-br from-emerald-400 to-emerald-600">
+        <div class="stat-icon bg-emerald-600">
             <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                       d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>

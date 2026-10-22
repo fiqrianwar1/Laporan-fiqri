@@ -4,12 +4,69 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Outfit', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+    --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
         'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+    /* ---- Palet "pigmen" ----
+       Semua class blue-*, indigo-*, slate-*, orange-* di seluruh halaman
+       otomatis mengikuti skala di bawah, tanpa mengubah markup.
+       blue   = hijau phthalo (identitas / aksi utama)
+       indigo = biru ultramarine (aksen kedua)
+       orange = oranye cadmium (penanda aktif, peran tinter)
+       slate  = abu kehijauan (teks, garis, latar) */
+    --color-blue-50:  #eef6f4;
+    --color-blue-100: #d6ebe6;
+    --color-blue-200: #b0d8cf;
+    --color-blue-300: #7fbfb2;
+    --color-blue-400: #4a9f8f;
+    --color-blue-500: #1f7d6d;
+    --color-blue-600: #0b5f52;
+    --color-blue-700: #0b4f44;
+    --color-blue-800: #083d35;
+    --color-blue-900: #062e28;
+    --color-blue-950: #031d19;
+
+    --color-indigo-50:  #eef0ff;
+    --color-indigo-100: #e0e4ff;
+    --color-indigo-200: #c5cbff;
+    --color-indigo-300: #a0a8f7;
+    --color-indigo-400: #7681ea;
+    --color-indigo-500: #535fdb;
+    --color-indigo-600: #3340c9;
+    --color-indigo-700: #2a35a8;
+    --color-indigo-800: #232c85;
+    --color-indigo-900: #1e2569;
+    --color-indigo-950: #121644;
+
+    --color-orange-50:  #fff3ec;
+    --color-orange-100: #ffe3d2;
+    --color-orange-200: #ffc4a3;
+    --color-orange-300: #ff9f6b;
+    --color-orange-400: #fa8240;
+    --color-orange-500: #f26a21;
+    --color-orange-600: #d9560f;
+    --color-orange-700: #b4430d;
+    --color-orange-800: #8f3711;
+    --color-orange-900: #752f11;
+
+    --color-slate-50:  #f4f7f5;
+    --color-slate-100: #e9eeeb;
+    --color-slate-200: #d3ded8;
+    --color-slate-300: #b4c4bc;
+    --color-slate-400: #8a9a94;
+    --color-slate-500: #5e6f69;
+    --color-slate-600: #4a5a55;
+    --color-slate-700: #364540;
+    --color-slate-800: #1f2d29;
+    --color-slate-900: #0f1d1a;
+    --color-slate-950: #08110f;
+
+    --color-kertas: #eef3ef;
 
     /* Warna aksen tabel item: baris yang sedang di-hover ikut ditandai
        di kolom "No" supaya mata tidak kehilangan baris saat tabelnya lebar. */
-    --color-tabel-baris: oklch(0.97 0.014 254.6);
+    --color-tabel-baris: #eaf3f0;
 }
 
 /* =====================================================================
@@ -100,8 +157,6 @@
     .angka-label {
         font-size: 11px;
         font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.025em;
         white-space: nowrap;
         color: var(--color-slate-500);
     }
@@ -116,10 +171,10 @@
 
     /* --- Kartu kaca (glass) --- */
     .card {
-        @apply rounded-2xl border-white/60 bg-white/70 shadow-sm backdrop-blur-xl transition-all duration-300;
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300;
     }
     .card-hover {
-        @apply hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5;
+        @apply hover:border-slate-300 hover:shadow-md;
     }
     /* Kepala kartu.
        Garis pemisahnya HANYA muncul kalau ada blok isi setelahnya
@@ -136,9 +191,10 @@
     }
     /* Latar kaca yang lebih tegas, dipakai untuk panel yang menempel (sticky) */
     .card-glass {
-        @apply rounded-2xl border-white/70 bg-white/85 shadow-lg shadow-slate-900/5 backdrop-blur-xl;
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm ;
     }
     .card-title {
+        font-family: var(--font-display);
         @apply text-base font-bold text-slate-900;
     }
     .card-sub {
@@ -147,7 +203,7 @@
 
     /* --- Badge --- */
     .pill {
-        @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide;
+        @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold;
     }
     .pill-blue {
         @apply border-blue-200 bg-blue-50 text-blue-700;
@@ -171,16 +227,16 @@
 
     /* --- Tombol --- */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
     }
     .btn-primary {
-        @apply bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/35;
+        @apply bg-blue-700 text-white hover:bg-blue-800;
     }
     .btn-dark {
-        @apply bg-slate-900 text-white shadow-md shadow-slate-900/20 hover:bg-slate-800 hover:shadow-lg;
+        @apply bg-slate-900 text-white hover:bg-slate-800;
     }
     .btn-outline {
-        @apply border-slate-200/70 bg-white/80 text-slate-700 hover:border-slate-300 hover:bg-white hover:shadow-md;
+        @apply border border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50;
     }
     .btn-ghost {
         @apply text-slate-600 hover:bg-slate-100 hover:text-slate-900;
@@ -191,10 +247,10 @@
 
     /* --- Input & label --- */
     .input {
-        @apply w-full rounded-xl border-slate-200/70 bg-white/70 px-4 py-2.5 text-sm font-medium text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-blue-500/60 focus:bg-white focus:ring-2 focus:ring-blue-500/20;
+        @apply w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:border-blue-700 focus:ring-2 focus:ring-blue-700/20;
     }
     .label {
-        @apply mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-500;
+        @apply mb-1.5 block text-xs font-bold text-slate-500;
     }
     .input-error {
         @apply border-rose-300 bg-rose-50/40 focus:border-rose-400 focus:ring-rose-500/20;
@@ -222,7 +278,8 @@
         @apply flex flex-col gap-3 border-b border-slate-200/60 pb-5 lg:flex-row lg:items-end lg:justify-between;
     }
     .page-title {
-        @apply text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+        font-family: var(--font-display);
+        @apply text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl;
     }
     .page-sub {
         @apply mt-1 text-sm text-slate-500;
@@ -239,27 +296,27 @@
        Catatan: properti kartu ditulis lengkap (bukan @apply card) karena
        Tailwind tidak mengizinkan @apply ke class buatan sendiri. --*/
     .stat-card {
-        @apply relative overflow-hidden rounded-2xl border-white/60 bg-white/70 p-4 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/5 sm:p-5;
+        @apply relative overflow-hidden rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-300 hover:border-slate-300 sm:p-5;
         /* Nominal di dalamnya diukur terhadap lebar kartu ini. */
         container-type: inline-size;
     }
     .stat-icon {
-        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-md;
+        @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white;
     }
     .stat-label {
-        @apply text-[11px] font-bold uppercase tracking-wider text-slate-500;
+        @apply text-[11px] font-bold text-slate-500;
     }
 
     /* Ikon bulat berwarna (mis. foto, peringatan) dengan ukuran seragam. */
     .icon-badge {
-        @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl;
+        @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg;
     }
 
     /* --- Panel filter periode ---
        Dipakai di semua halaman daftar: judul panel di kiri, form di kanan.
        Di HP isinya bertumpuk, di layar lebar jadi satu baris. */
     .filter-panel {
-        @apply rounded-2xl border border-white/70 bg-white/95 shadow-sm shadow-slate-900/5 backdrop-blur-xl;
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm ;
     }
     .filter-panel-head {
         @apply flex items-start gap-3 border-b border-slate-200/60 px-4 py-3.5 sm:items-center sm:px-5;
@@ -275,17 +332,21 @@
        warna (lihat .bulan-chip.is-aktif). Tampilannya mengikuti gaya
        .chip yang sudah dipakai di banner, hanya lebih kecil. */
     .bulan-rail {
-        @apply flex flex-wrap items-center gap-1.5;
+        @apply flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-slate-200 bg-slate-100 p-1 sm:flex-wrap sm:overflow-visible;
+        scrollbar-width: none;
+    }
+    .bulan-rail::-webkit-scrollbar {
+        display: none;
     }
     .bulan-chip {
-        @apply inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-1.5 text-[11px] font-semibold leading-none text-slate-500 transition-all duration-200;
+        @apply inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold leading-none text-slate-600 transition-colors duration-150;
     }
     .bulan-chip:hover {
-        @apply -translate-y-px border-blue-200 bg-white text-blue-700 shadow-sm shadow-blue-500/20;
+        @apply bg-white text-blue-700;
     }
-    /* Bulan yang sedang dipakai: biru penuh + tanda centang kecil. */
+    /* Bulan yang sedang dipakai: hijau penuh + tanda centang kecil. */
     .bulan-chip.is-aktif {
-        @apply border-transparent bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30;
+        @apply bg-blue-700 text-white;
     }
     .bulan-chip.is-aktif .bulan-cek {
         @apply inline-flex;
@@ -302,7 +363,7 @@
     /* --- Kartu form (create/edit) ---
        Satu kartu = satu kelompok isian, dengan kepala kartu seragam. */
     .form-card {
-        @apply overflow-hidden rounded-2xl border-white/60 bg-white/70 shadow-sm backdrop-blur-xl;
+        @apply overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm ;
     }
     .form-card-head {
         @apply flex items-start gap-3 border-b border-slate-200/60 px-4 py-4 sm:px-5;
@@ -315,10 +376,10 @@
        Ditempel di bawah layar saat halaman digulir supaya tombol
        simpan selalu terjangkau tanpa harus menggulir balik. */
     .form-actions {
-        @apply sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-10 rounded-2xl border border-white/70 bg-white/95 p-3 shadow-lg shadow-slate-900/5 backdrop-blur-xl sm:p-4 lg:bottom-4;
+        @apply sticky bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] z-10 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4 lg:bottom-4;
     }
     .table thead th {
-        @apply whitespace-nowrap border-b border-slate-200/60 bg-slate-50/70 px-4 py-3.5 text-left text-[11px] font-bold uppercase tracking-wider text-slate-500 sm:px-5;
+        @apply whitespace-nowrap border-b border-slate-200/60 bg-slate-50/70 px-4 py-3.5 text-left text-[11px] font-bold text-slate-500 sm:px-5;
     }
     .table tbody td {
         @apply border-b border-slate-100/70 px-4 py-3.5 align-middle text-slate-600 sm:px-5;
@@ -360,13 +421,16 @@
        Dipakai di daftar yang isinya panjang: hanya beberapa baris yang
        tampil, sisanya dibuka lewat tombol nomor halaman. */
     .pager-btn {
-        @apply inline-flex h-9 min-w-[36px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white px-2 text-xs font-bold text-slate-600 transition-all duration-200 hover:border-blue-300 hover:text-blue-700 active:scale-95;
+        @apply inline-flex h-9 min-w-[36px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white px-2 text-xs font-bold text-slate-600 transition-colors duration-150 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 active:scale-95;
     }
+    /* Halaman aktif: hijau penuh dengan garis oranye di dasar tombol,
+       sama seperti penanda menu aktif di sidebar. */
     .pager-btn.pager-aktif {
-        @apply border-blue-600 bg-blue-600 text-white shadow-sm shadow-blue-600/25;
+        @apply border-blue-700 bg-blue-700 text-white hover:bg-blue-700 hover:text-white;
+        box-shadow: inset 0 -3px 0 #f26a21;
     }
     .pager-btn.pager-mati {
-        @apply cursor-not-allowed border-slate-100 text-slate-300 hover:border-slate-100 hover:text-slate-300;
+        @apply cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300 hover:border-slate-100 hover:bg-slate-50 hover:text-slate-300 active:scale-100;
     }
 
     /* --- Tabel item di dalam kartu nota ---
@@ -376,7 +440,7 @@
         @apply w-full min-w-[640px] border-separate border-spacing-0 text-xs;
     }
     .table-item thead th {
-        @apply border-b border-slate-200 bg-slate-50/70 px-2.5 py-2.5 text-left text-[10px] font-bold uppercase tracking-wider text-slate-500 first:rounded-tl-lg last:rounded-tr-lg;
+        @apply border-b border-slate-200 bg-slate-50/70 px-2.5 py-2.5 text-left text-[10px] font-bold text-slate-500 first:rounded-tl-lg last:rounded-tr-lg;
     }
     .table-item tbody td {
         @apply border-b border-slate-100 align-top px-2.5 py-2.5 text-slate-600;
@@ -481,15 +545,15 @@
     }
     .table-scroll thead th:first-child,
     .table-scroll tbody td:first-child {
-        @apply sticky left-0 z-20 bg-white/95 backdrop-blur-sm;
+        @apply sticky left-0 z-20 bg-white ;
     }
     /* Kolom pertama tetap punya latar solid supaya tulisan di belakangnya
        tidak tembus saat tabel digeser. */
     .table-scroll tbody tr:hover td:first-child {
-        @apply bg-blue-50/95;
+        @apply bg-blue-50;
     }
     .table-scroll thead th:first-child {
-        @apply bg-slate-50/95;
+        @apply bg-slate-50;
     }
     /* Petunjuk "geser ke samping" muncul hanya kalau tabel benar-benar terpotong */
     .table-hint {
@@ -564,51 +628,26 @@
    diproses Vite dan benar-benar ada di CSS hasil build.
    ===================================================================== */
 
-/* Latar lembut: titik halus + cahaya biru */
-.app-bg::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.10), transparent 42%),
-        radial-gradient(circle at 88% 92%, rgba(99, 102, 241, 0.10), transparent 42%),
-        radial-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-    background-size: auto, auto, 22px 22px;
-}
+/* Latar halaman: satu warna kertas, tanpa titik dan cahaya.
+   Warnanya diatur di <body> (lihat layouts/app.blade.php). */
+.app-bg::before { content: none; }
 
-.glass-panel {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-}
+.glass-panel { background: #fff; }
 
 /* Sidebar & topbar: latar sedikit lebih pekat dari kartu supaya
    hierarkinya kebaca dan teks tetap kontras. */
 #app-sidebar,
 #app-topbar {
-    background: rgba(255, 255, 255, 0.86);
+    background: #fff;
 }
+#app-sidebar { border-right: 1px solid var(--color-slate-200); }
+#app-topbar  { border-bottom: 1px solid var(--color-slate-200); }
 
 /* Kartu user yang menempel di dasar sidebar */
 .side-user {
     position: relative;
     overflow: hidden;
-    box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.45);
 }
-.side-user::after {
-    content: '';
-    position: absolute;
-    right: -2.5rem;
-    top: -2.5rem;
-    height: 6rem;
-    width: 6rem;
-    border-radius: 9999px;
-    background: radial-gradient(circle, rgba(37, 99, 235, 0.18), transparent 70%);
-    pointer-events: none;
-}
-
 /* --- Baris filter ringkas (dashboard, riwayat order, laporan oplosan) ---
    Dibuat sebagai class sendiri, bukan utility breakpoint, karena lebar
    konten tidak sama dengan lebar viewport (sidebar ikut memakan ruang).
@@ -641,7 +680,7 @@
 /* Panel filter yang menempel saat digulir. Latarnya harus pekat supaya
    konten di belakangnya tidak tembus. */
 .filter-sticky {
-    @apply rounded-2xl border-white/70 bg-white/95 shadow-lg shadow-slate-900/5 backdrop-blur-xl;
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm ;
 }
 /* --- Chip filter periode (dashboard & daftar) --- */
 .chip {
@@ -650,25 +689,23 @@
     gap: 0.375rem;
     white-space: nowrap;
     border-radius: 9999px;
-    border: 1px solid rgba(226, 232, 240, 0.9);
-    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #d3ded8;
+    background: #fff;
     padding: 0.4rem 0.85rem;
     font-size: 0.75rem;
     font-weight: 600;
-    color: #475569;
+    color: #4a5a55;
     transition: all 0.2s ease;
 }
 .chip:hover {
-    border-color: #bfdbfe;
+    border-color: #7fbfb2;
     background: #fff;
-    color: #1d4ed8;
-    box-shadow: 0 6px 14px -8px rgba(37, 99, 235, 0.6);
+    color: #0b4f44;
 }
 .chip.active {
     border-color: transparent;
-    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    background: #0b4f44;
     color: #fff;
-    box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.8);
 }
 
 /* --- Menu sidebar --- */
@@ -677,11 +714,11 @@
     transition: all 0.25s ease;
 }
 .side-link:hover {
-    transform: translateX(2px);
+    background-color: #f4f7f5;
 }
 .side-link.active {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(79, 70, 229, 0.08));
-    color: #1d4ed8;
+    background: #e3f0ec;
+    color: #0b4f44;
     font-weight: 700;
 }
 .side-link.active::before {
@@ -690,9 +727,9 @@
     left: 0;
     top: 50%;
     height: 60%;
-    width: 3px;
+    width: 4px;
     border-radius: 9999px;
-    background: #2563eb;
+    background: #f26a21;
     transform: translateY(-50%);
 }
 
@@ -701,13 +738,11 @@
     padding-bottom: env(safe-area-inset-bottom, 0);
 }
 .bottom-link.active {
-    color: #1d4ed8;
+    color: #0b4f44;
 }
 .bottom-link.active .bottom-icon {
-    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    background: #0b4f44;
     color: #fff;
-    box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.7);
-    transform: translateY(-1px);
 }
 
 /* --- Lembar menu bawah (sheet) --- */
@@ -836,4 +871,211 @@
     #sidebar-toggle {
         transition: none !important;
     }
+}
+
+/* Fokus keyboard yang jelas di seluruh aplikasi */
+:where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid #f26a21;
+    outline-offset: 2px;
+}
+
+/* =====================================================================
+   SIDEBAR GELAP (hijau phthalo)
+   Semua warna sidebar diatur di sini, jadi markup di layouts/app.blade.php
+   tidak perlu diubah satu per satu. Ditaruh paling bawah supaya menang
+   atas utility Tailwind di dalam sidebar.
+   ===================================================================== */
+#app-sidebar {
+    background: #0a3f36;
+    border-right-color: transparent;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* Merek */
+#app-sidebar .sidebar-head .text-slate-900 { color: #fff; }
+#app-sidebar .sidebar-head .text-slate-500 { color: rgba(255, 255, 255, 0.6); }
+
+/* Kipas warna kecil di bawah merek: penanda yang sama dengan halaman login */
+.kipas-mini {
+    display: flex;
+    gap: 3px;
+    height: 6px;
+    margin: 0 1rem 1rem;
+}
+.kipas-mini span { flex: 1; border-radius: 2px; }
+.kipas-mini span:nth-child(1) { background: #f26a21; }
+.kipas-mini span:nth-child(2) { background: #f5b82e; }
+.kipas-mini span:nth-child(3) { background: #e9e4d2; }
+.kipas-mini span:nth-child(4) { background: #bcd9cd; }
+.kipas-mini span:nth-child(5) { background: #4fa08b; }
+.kipas-mini span:nth-child(6) { background: #6a75e6; }
+.kipas-mini span:nth-child(7) { background: #d9543a; }
+
+/* Tombol buka/tutup, tombol cari, tombol ikon mode kecil */
+#app-sidebar #sidebar-toggle,
+#app-sidebar #sidebar-expand,
+#app-sidebar [data-palette-open] {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: rgba(255, 255, 255, 0.7);
+}
+#app-sidebar #sidebar-toggle:hover,
+#app-sidebar #sidebar-expand:hover,
+#app-sidebar [data-palette-open]:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+}
+#app-sidebar kbd {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Judul kelompok menu */
+#app-sidebar nav > p { color: rgba(255, 255, 255, 0.55); }
+
+/* Menu utama */
+#app-sidebar .side-link {
+    color: rgba(255, 255, 255, 0.78);
+    border-radius: 0.625rem;
+}
+#app-sidebar .side-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+#app-sidebar .side-link .text-slate-400 { color: rgba(255, 255, 255, 0.5); }
+#app-sidebar .side-link .menu-icon {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.75);
+}
+#app-sidebar .side-link.active {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+#app-sidebar .side-link.active .text-slate-400 { color: rgba(255, 255, 255, 0.7); }
+#app-sidebar .side-link.active .menu-icon {
+    background: #f26a21;
+    color: #fff;
+}
+
+/* Aksi cepat (versi penuh) */
+#app-sidebar .side-full.grid-cols-2 > a {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.82);
+}
+#app-sidebar .side-full.grid-cols-2 > a:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.26);
+    color: #fff;
+}
+/* Aksi cepat (mode kecil) */
+#app-sidebar a.side-rail:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Kartu user */
+#app-sidebar .side-user {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+}
+#app-sidebar .side-user .text-slate-800 { color: #fff; }
+#app-sidebar .side-user .text-orange-600 { color: #ffb085; }
+#app-sidebar .side-user .text-indigo-600 { color: #b3baff; }
+#app-sidebar .side-user form button,
+#app-sidebar .side-rail form button,
+#app-sidebar .side-rail > button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.8);
+}
+#app-sidebar .side-user form button:hover,
+#app-sidebar .side-rail form button:hover {
+    background: rgba(244, 63, 94, 0.18);
+    border-color: rgba(251, 113, 133, 0.55);
+    color: #ffd0d8;
+}
+#app-sidebar .side-rail > button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+}
+#app-sidebar .side-rail .rounded-full { background: #f26a21; }
+
+/* Fokus keyboard di sidebar gelap: cincin terang */
+#app-sidebar :where(a, button):focus-visible { outline-color: #fff; }
+
+/* Scrollbar menu di sidebar gelap */
+#app-sidebar nav::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.25); }
+
+/* =====================================================================
+   DASHBOARD: banner hero, garis aksen kartu, garis bantu grafik
+   ===================================================================== */
+.hero-dash {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #0b4f44;
+    color: #fff;
+    padding: 1.5rem 1.5rem 0;
+}
+@media (min-width: 640px) { .hero-dash { padding: 1.75rem 2rem 0; } }
+.hero-meta { font-size: 0.8125rem; font-weight: 600; color: rgba(255, 255, 255, 0.68); }
+.hero-title {
+    margin-top: 0.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+.hero-sub { margin-top: 0.6rem; max-width: 40rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.78); }
+
+/* Tombol di atas banner gelap */
+.hero-dash .btn svg { color: currentColor; }
+.hero-dash .btn-outline {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+.hero-dash .btn-outline:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.5); }
+.hero-dash .btn-primary { background: #f26a21; color: #0f1d1a; }
+.hero-dash .btn-primary:hover { background: #ff7d3a; }
+.hero-dash :where(a, button):focus-visible { outline-color: #fff; }
+
+/* Kipas warna di dasar banner: menempel penuh ke tepi bawah */
+.kipas-hero {
+    display: flex;
+    gap: 4px;
+    height: 10px;
+    margin: 1.6rem -1.5rem 0;
+}
+@media (min-width: 640px) { .kipas-hero { margin: 1.75rem -2rem 0; } }
+.kipas-hero span { flex: 1; }
+.kipas-hero span:nth-child(1) { background: #f26a21; }
+.kipas-hero span:nth-child(2) { background: #f5b82e; }
+.kipas-hero span:nth-child(3) { background: #e9e4d2; }
+.kipas-hero span:nth-child(4) { background: #bcd9cd; }
+.kipas-hero span:nth-child(5) { background: #4fa08b; }
+.kipas-hero span:nth-child(6) { background: #6a75e6; }
+.kipas-hero span:nth-child(7) { background: #d9543a; }
+
+/* Garis aksen di atas kartu statistik (warna lewat --k) */
+.stat-card { border-top: 3px solid var(--k, #d3ded8); }
+
+/* Garis bantu horizontal di belakang batang grafik.
+   Digambar lewat ::before dan berhenti di atas baris label bulan
+   (bottom: 1.55rem), jadi garis dasarnya pas di kaki batang. */
+.chart-grid { position: relative; isolation: isolate; }
+.chart-grid::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 1.55rem;
+    pointer-events: none;
+    background-image: linear-gradient(to top, #e4ebe7 1px, transparent 1px);
+    background-size: 100% 25%;
+    border-bottom: 1px solid #c4d2cb;
 }

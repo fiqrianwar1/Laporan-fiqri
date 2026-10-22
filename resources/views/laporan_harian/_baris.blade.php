@@ -16,7 +16,7 @@
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2">
                 <span class="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
-                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-600 text-[11px] font-bold text-white">
+                    <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600 text-[11px] font-bold text-white">
                         {{ $baris->plat_nomor ? strtoupper(substr($baris->plat_nomor, 0, 3)) : '—' }}
                     </span>
                     {{ $baris->plat_nomor }}
@@ -47,8 +47,11 @@
         </div>
     </div>
 
-    <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
-        <p class="min-w-0 flex-1 truncate text-xs text-slate-600">
+    {{-- Catatan bahan dan tombol aksi ditumpuk (bukan disampingkan): kalau
+         disampingkan, keterangan panjang mendorong tombol jadi sempit dan
+         tingginya memaksa teks "Edit"/"Hapus" terpotong. --}}
+    <div class="mt-2.5 space-y-2">
+        <p class="text-xs text-slate-600">
             <span class="font-semibold text-slate-500">Bahan:</span> {{ $baris->bahan_cat }}
             @if ($baris->keterangan)
                 <span class="mx-1 text-slate-300">•</span>
@@ -56,8 +59,8 @@
             @endif
         </p>
 
-        <div class="flex shrink-0 items-center gap-1.5">
-            <a href="{{ route('laporan-harian.edit', $baris) }}" class="btn-act border border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:text-blue-700">
+        <div class="flex items-center gap-1.5">
+            <a href="{{ route('laporan-harian.edit', $baris) }}" class="btn-act whitespace-nowrap border border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:text-blue-700">
                 <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5h6m-3-3v6M4 7v12h12V9M4 7l4-4m8 14-4 4H8v-4l4-4Z"/>
                 </svg>
@@ -67,7 +70,7 @@
                   onsubmit="return confirm('Hapus baris laporan ini?');">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn-act border border-rose-100 bg-rose-50 text-rose-600 hover:border-rose-200 hover:bg-rose-100">
+                <button type="submit" class="btn-act whitespace-nowrap border border-rose-100 bg-rose-50 text-rose-600 hover:border-rose-200 hover:bg-rose-100">
                     <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 7h12M9 7V5h6v2m-8 0 1 12h8l1-12"/>
                     </svg>

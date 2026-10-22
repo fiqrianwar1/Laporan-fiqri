@@ -12,7 +12,7 @@
 --}}
 @if ($paginator->hasPages())
     <div @if (!empty($anchor)) id="{{ $anchor }}" @endif
-         class="flex flex-col gap-3 border-t border-slate-200/60 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+         class="flex flex-col gap-3 border-t border-slate-200/60 bg-slate-50/50 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         @unless (!empty($ringkas))
             <p class="text-[11px] text-slate-500">
                 Menampilkan
@@ -21,7 +21,7 @@
             </p>
         @endunless
 
-        <nav class="flex items-center gap-1.5" aria-label="Navigasi halaman">
+        <nav class="flex items-center justify-center gap-1.5 sm:justify-end" aria-label="Navigasi halaman">
             {{-- Sebelumnya --}}
             @if ($paginator->onFirstPage())
                 <span class="pager-btn pager-mati" aria-disabled="true" title="Halaman sebelumnya">
@@ -37,25 +37,32 @@
                 </a>
             @endif
 
-            {{-- Nomor halaman. Yang jauh diringkas jadi elipsis supaya
-                 tombolnya tidak memanjang kalau datanya ratusan baris. --}}
-            @foreach ($paginator->getUrlRange(1, $paginator->lastPage()) as $halaman => $url)
-                @php
-                    $kini = $paginator->currentPage();
-                    $dekat = abs($halaman - $kini) <= 1;
-                    $ujung = $halaman === 1 || $halaman === $paginator->lastPage();
-                @endphp
+            {{-- Layar kecil: deretan nomor terlalu lebar, jadi cukup tampil posisi sekarang. --}}
+            <span class="px-3 text-xs font-bold text-slate-600 sm:hidden">
+                {{ $paginator->currentPage() }} <span class="font-medium text-slate-400">/ {{ $paginator->lastPage() }}</span>
+            </span>
 
-                @if ($dekat || $ujung)
-                    @if ($halaman === $kini)
-                        <span class="pager-btn pager-aktif" aria-current="page">{{ $halaman }}</span>
-                    @else
-                        <a href="{{ $url }}" class="pager-btn">{{ $halaman }}</a>
+            <div class="hidden items-center gap-1.5 sm:flex">
+                {{-- Nomor halaman. Yang jauh diringkas jadi elipsis supaya
+                     tombolnya tidak memanjang kalau datanya ratusan baris. --}}
+                @foreach ($paginator->getUrlRange(1, $paginator->lastPage()) as $halaman => $url)
+                    @php
+                        $kini = $paginator->currentPage();
+                        $dekat = abs($halaman - $kini) <= 1;
+                        $ujung = $halaman === 1 || $halaman === $paginator->lastPage();
+                    @endphp
+
+                    @if ($dekat || $ujung)
+                        @if ($halaman === $kini)
+                            <span class="pager-btn pager-aktif" aria-current="page">{{ $halaman }}</span>
+                        @else
+                            <a href="{{ $url }}" class="pager-btn">{{ $halaman }}</a>
+                        @endif
+                    @elseif ($halaman === 2 || $halaman === $paginator->lastPage() - 1)
+                        <span class="px-1 text-xs font-bold text-slate-400">&hellip;</span>
                     @endif
-                @elseif ($halaman === 2 || $halaman === $paginator->lastPage() - 1)
-                    <span class="px-1 text-xs font-bold text-slate-400">&hellip;</span>
-                @endif
-            @endforeach
+                @endforeach
+            </div>
 
             {{-- Berikutnya --}}
             @if ($paginator->hasMorePages())

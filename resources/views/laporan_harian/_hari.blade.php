@@ -21,11 +21,11 @@
         : 0;
 @endphp
 
-<div class="bg-white/70 transition hover:bg-white {{ $loop->first ? '' : 'border-t border-slate-200/60' }}">
+<div class="bg-white transition hover:bg-slate-50/60 {{ $loop->first ? '' : 'border-t border-slate-200/60' }}">
     <div class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5">
         {{-- Tanggal ditulis sebagai angka besar + bulan kecil, biar tanggal 1
              langsung ketahuan tanpa harus dibaca panjang. --}}
-        <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/30">
+        <div class="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-lg bg-blue-600 text-white">
             <span class="text-base font-extrabold leading-none">{{ $hari['tanggal']?->format('d') ?? '—' }}</span>
             <span class="text-[9px] font-semibold uppercase leading-tight">{{ $hari['tanggal']?->translatedFormat('M') }}</span>
         </div>

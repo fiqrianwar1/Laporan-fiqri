@@ -6,22 +6,25 @@
 <div class="mx-auto max-w-4xl space-y-5">
     {{-- Header: judul halaman + tombol kembali. Bentuknya sama dengan
          halaman Edit, jadi pindah antara keduanya tidak terasa berbeda. --}}
-    <div class="page-head">
-        <div>
-            <div class="pill pill-blue mb-2">
-                <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-600"></span>
-                Tambah Data
+    <div class="hero-dash">
+        <div class="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div class="min-w-0">
+                <p class="hero-meta">Tambah Data &middot; {{ now()->locale('id')->translatedFormat('l, j F Y') }}</p>
+                <h1 class="hero-title">Tambah Laporan Baru</h1>
+                <p class="hero-sub">Lengkapi form di bawah ini untuk mencatat data oplosan baru.</p>
             </div>
-            <h1 class="page-title">Tambah Laporan Baru</h1>
-            <p class="page-sub">Lengkapi form di bawah ini untuk mencatat data oplosan baru.</p>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('laporan-oplosan.index') }}" class="btn btn-outline btn-sm">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    Kembali
+                </a>
+            </div>
         </div>
-        <div class="page-actions">
-            <a href="{{ route('laporan-oplosan.index') }}" class="btn btn-outline btn-sm">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
-                </svg>
-                Kembali
-            </a>
+        <div class="kipas-hero" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
     </div>
 
@@ -32,7 +35,7 @@
         {{-- Identitas nota --}}
         <div class="form-card">
             <div class="form-card-head">
-                <div class="stat-icon bg-gradient-to-br from-blue-500 to-blue-600">
+                <div class="stat-icon bg-blue-600">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                               d="M9 3v2m6-2v2M4 8h16M6 6h12a2 2 0 012 2v10a2 2 0 01-2 2H6a2 2 0 01-2-2V8a2 2 0 012-2z"/>
@@ -77,7 +80,7 @@
         {{-- Detail oplosan --}}
         <div class="form-card">
             <div class="form-card-head">
-                <div class="stat-icon bg-gradient-to-br from-emerald-400 to-emerald-600">
+                <div class="stat-icon bg-emerald-600">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                     </svg>
@@ -139,7 +142,7 @@
         {{-- Bukti nota --}}
         <div class="form-card">
             <div class="form-card-head">
-                <div class="stat-icon bg-gradient-to-br from-violet-500 to-fuchsia-500">
+                <div class="stat-icon bg-violet-600">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                               d="M4 16.5V5a2 2 0 0 1 2-2h8.586A2 2 0 0 1 16 3.586L20.414 8A2 2 0 0 1 21 9.414V19a2 2 0 0 1-2 2H8m-4-4 4 4m0-4v4"/>
@@ -153,7 +156,7 @@
 
             <div class="p-4 sm:p-5">
                 <label for="foto_nota"
-                       class="group flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300/80 bg-white/50 px-6 py-8 text-center transition hover:border-blue-400 hover:bg-white">
+                       class="group flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300/80 bg-white/50 px-6 py-8 text-center transition hover:border-blue-400 hover:bg-white">
                     <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-slate-400 shadow-sm ring-1 ring-slate-200 transition-colors group-hover:text-blue-600">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 16V4m0 0L8 8m4-4 4 4M5 20h14"/>
