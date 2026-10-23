@@ -465,6 +465,7 @@
                                         // sedang dibuka, jadi pengguna langsung diarahkan
                                         // ke form tambah yang relevan.
                                         $tambahCepat = match (true) {
+                                            request()->routeIs('laporan-harian*') => ['label' => 'Tambah Catatan', 'route' => 'laporan-harian.create'],
                                             request()->routeIs('riwayat-order*') => ['label' => 'Tambah Order', 'route' => 'riwayat-order.create'],
                                             request()->routeIs('surat-jalan*')    => ['label' => 'Tambah Surat', 'route' => 'surat-jalan.create'],
                                             default                              => ['label' => 'Tambah Laporan', 'route' => 'laporan-oplosan.create'],

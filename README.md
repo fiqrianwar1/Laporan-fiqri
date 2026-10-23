@@ -44,8 +44,10 @@ satu blok berisi semua pekerjaan hari itu:
 
 ![Laporan Harian Oplosan halaman 2](docs/screenshots/laporan-harian-desktop-hal2.png)
 
-Rincian satu tanggal bisa dibuka per pekerjaan. Tiap pekerjaan punya tombol **Edit** (membuka
-halaman Edit Oplosan untuk pekerjaan itu) dan **Hapus**:
+Rincian satu tanggal bisa dibuka per pekerjaan. Isinya tabel: No, Kode Warna, Plat / Tipe, Bahan,
+Volume, Jam / Durasi, Matching, dan kolom **Aksi** berisi tombol **Edit** (membuka halaman Edit
+Oplosan untuk pekerjaan itu) dan **Hapus**. Di bawah tabel ada baris **Total Hari Ini** (volume &
+durasi):
 
 ![Rincian pekerjaan laporan harian](docs/screenshots/laporan-harian-rincian.png)
 
@@ -135,7 +137,9 @@ Bottom navigation, kartu bertumpuk, dan tombol besar supaya nyaman dipakai satu 
 Daftar yang isinya sudah menumpuk tidak dibentangkan semua — dipotong per halaman supaya halaman tetap pendek dan enak dilihat:
 
 - **Laporan harian** — 10 tanggal per halaman (satu tanggal = satu blok, dipaginasi per hari).
-  Tiap pekerjaan di dalam blok bisa dibuka lewat tombol **Edit** (menuju halaman Edit Oplosan) atau **Hapus**.
+  Rincian tiap tanggal berupa tabel dengan kolom **Aksi** paling kanan: tombol **Edit** (menuju halaman
+  Edit Oplosan untuk baris itu) dan **Hapus**. Tabelnya `table-fixed` mengikuti lebar kartu, jadi tidak
+  ada geser-geser ke samping di desktop; tombol Edit/Hapus tetap utuh di HP.
 - **Laporan oplosan, riwayat order, surat jalan** — 10 nota / surat per halaman.
 - **Dashboard, aktivitas terbaru** — empat daftar (oplosan, order, laporan harian, surat jalan) masing-masing 5–6 baris per halaman, dengan **parameter halaman terpisah** (`hal_oplosan`, `hal_order`, `hal_harian`, `hal_surat`) supaya membuka halaman 2 satu daftar tidak menggeser daftar lainnya.
 - Nota di dashboard dipotong **per nota**, bukan per baris item, jadi satu nota berisi 7 barang tetap utuh dalam satu halaman. Laporan harian dipotong **per tanggal**, surat jalan **per nomor surat**.
@@ -290,7 +294,9 @@ docs/screenshots/                  Screenshot untuk README
 scripts/
   ambil-screenshot.mjs             Ambil screenshot otomatis (Playwright)
   ambil-screenshot-rincian.mjs     Screenshot blok tanggal yang rinciannya dibuka
-  cek-tombol-edit.mjs              Cek tombol Edit laporan harian tidak terpotong & href-nya benar
+  qa-rincian.mjs                   QA read-only: semua halaman tinter & manajer,
+                                   rincian laporan harian + tombol Edit/Hapus (desktop & HP)
+  qa-halaman.mjs                   QA read-only: form tambah/edit & pratinjau PDF 4 modul
   render-contoh-pdf.php            Bikin contoh PDF dari data dummy (cek tampilan)
 
 public/images/
@@ -349,6 +355,13 @@ Dropdown filter, form input, dan pengelompokan laporan otomatis ikut menyesuaika
 - **Ringkasan dashboard** — kartu "Total Laporan Harian" dan "Matching Warna Sama" memakai periode filter; laporan harian dihitung per **baris pekerjaan**, sedangkan tren 6 bulan menghitungnya per **tanggal kerja** (satu hari = satu pekerjaan) supaya angkanya setara dengan daftar yang ditampilkan.
 - **Logo** — `App\Support\Logo::path()` mengembalikan path file (bukan data-URI) karena DomPDF menolak data-URI base64. Lambangnya ditaruh di `public/images/logo.jpg` dan dipakai seragam oleh sidebar, halaman login, serta kop keempat PDF.
 - **Foto bukti** — nota oplosan (`foto_nota`), riwayat order (`foto_faktur`), dan surat jalan (`foto_print`) disaring lewat `App\Support\FotoNota::unik()`: satu nota sering diisi beberapa item dengan foto yang isinya sama, jadi penyaringan dilakukan berdasarkan **isi file (md5)**, bukan nama path, supaya satu foto hanya tampil sekali. Di PDF, foto disematkan sebagai **base64** supaya DomPDF tidak perlu mengambil file lewat URL.
+- **QA tanpa mengubah data** — `scripts/qa-rincian.mjs` dan `scripts/qa-halaman.mjs` hanya membuka
+  halaman (GET) dan menekan tombol buka/tutup rincian, **tidak ada form yang disubmit**, jadi aman
+  dijalankan di database yang sudah berisi. Keduanya keluar dengan kode error kalau ada halaman 500,
+  console error, request gagal, atau tombol aksi yang terpotong (dipakai cek terakhir: **semua lolos**).
+- **Partial `_surat` butuh `$suratHalaman`** — partial kartu surat jalan dipakai di dua tempat (daftar
+  surat & mode manajer). Di mode manajer daftarnya tidak dipaginasi, jadi variabelnya diisi daftar
+  surat yang sedang tampil; kalau tidak, halaman **Pantau Surat Jalan** gagal (undefined variable).
 - **Form unggah** — form Tambah/Edit Surat Jalan memakai `enctype="multipart/form-data"`; tanpa itu file tidak ikut terkirim dan request jatuh ke halaman login. Foto lama tetap ditampilkan di form Edit dan hanya dihapus dari storage kalau benar-benar diganti.
 - **Data sumber** — `SumberDataSeeder` membaca teks di `sumber-data/teks/` lalu **membandingkan hasil rekapnya dengan angka yang tercetak di dokumen asli**; kalau meleset, impor berhenti dengan error supaya data tidak masuk setengah jalan. Folder `sumber-data/` selain `teks/` (PDF & foto asli) tidak ikut ke repo - kalau teksnya tidak ada, impor dilewati tanpa menggagalkan `php artisan db:seed`.
 

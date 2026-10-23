@@ -243,10 +243,14 @@
                 {{-- Mode pantau: aksi ubah data sengaja tidak ditampilkan. --}}
                 <div class="divide-y divide-slate-100">
                     @foreach ($surat as $blok)
+                        {{-- $suratHalaman dipakai partial untuk memeriksa nomor surat
+                             kembar. Di mode pantau daftarnya tidak dipaginasi, jadi
+                             isinya semua surat yang tampil di halaman ini. --}}
                         @include('surat_jalan._surat', [
                             'surat' => $blok,
                             'jumlahItem' => $blok['jumlahItem'],
                             'bisaAksi' => false,
+                            'suratHalaman' => $surat,
                         ])
                     @endforeach
                 </div>

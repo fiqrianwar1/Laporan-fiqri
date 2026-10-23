@@ -62,7 +62,9 @@
         </div>
     </div>
 
-    {{-- Tombol buka/tutup rincian pekerjaan hari ini. --}}
+    {{-- Tombol buka/tutup rincian pekerjaan hari ini. Rinciannya berupa tabel
+         (sama seperti rincian nota di laporan oplosan), dan Edit/Hapus ada di
+         kolom Aksi paling kanan. --}}
     <details class="group">
         <summary class="btn-detail cursor-pointer list-none marker:hidden">
             <span class="transition group-open:rotate-90">
@@ -74,10 +76,111 @@
             <span class="hidden group-open:inline">Tutup rincian pekerjaan</span>
         </summary>
 
-        <div class="divide-y divide-slate-100 border-t border-slate-200/60 bg-slate-50/40">
-            @foreach ($hari['items'] as $baris)
-                @include('laporan_harian._baris', ['baris' => $baris])
-            @endforeach
+        {{-- Tabel dibuat pas selebar kartu (table-fixed + lebar kolom persen),
+             jadi di layar lebar tidak ada scroll samping. overflow-x-auto
+             cuma jaring pengaman untuk layar yang sangat sempit. --}}
+        <div class="table-wrap overflow-x-auto overscroll-x-contain">
+            <table class="table-item table-fixed">
+                <colgroup>
+                    <col style="width: 4%">
+                    <col style="width: 14%">
+                    <col style="width: 15%">
+                    <col style="width: 19%">
+                    <col style="width: 9%">
+                    <col style="width: 13%">
+                    <col style="width: 9%">
+                    <col style="width: 17%">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th class="td-no">#</th>
+                        <th>Kode Warna</th>
+                        <th>Plat / Tipe</th>
+                        <th>Bahan</th>
+                        <th class="text-right">Volume</th>
+                        <th>Jam / Durasi</th>
+                        <th>Matching</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($hari['items'] as $baris)
+                        @php
+                            $warnaMatching = [
+                                'Sama'  => 'pill-emerald',
+                                'Mirip' => 'pill-amber',
+                                'Beda'  => 'pill-rose',
+                            ][$baris->hasil_matching] ?? 'pill-slate';
+                        @endphp
+                        <tr>
+                            <td class="td-no">{{ $loop->iteration }}</td>
+                            <td class="break-words font-semibold text-slate-800">{{ $baris->kode_warna ?: '—' }}</td>
+                            <td class="break-words">
+                                <p class="font-semibold text-slate-800">{{ $baris->plat_nomor ?: '—' }}</p>
+                                <p class="text-[11px] text-slate-400">{{ $baris->tipe_mobil ?: '—' }}</p>
+                            </td>
+                            <td class="break-words">
+                                <p class="font-semibold text-slate-800">{{ $baris->bahan_cat ?: '—' }}</p>
+                                @if ($baris->keterangan)
+                                    <p class="text-[11px] text-slate-400">{{ $baris->keterangan }}</p>
+                                @endif
+                            </td>
+                            <td class="text-right"><span class="angka-kecil text-slate-700">{{ number_format($baris->volume_cc) }} cc</span></td>
+                            <td>
+                                <p class="whitespace-nowrap">
+                                    {{ $baris->jam_dibuat ? \Illuminate\Support\Str::of($baris->jam_dibuat)->substr(0, 5) : '—' }}
+                                    @if ($baris->jam_selesai)
+                                        &rarr; {{ \Illuminate\Support\Str::of($baris->jam_selesai)->substr(0, 5) }}
+                                    @endif
+                                </p>
+                                @if ($baris->durasi_menit !== null)
+                                    <p class="text-[11px] text-slate-400">{{ $baris->durasi_menit }} mnt</p>
+                                @endif
+                            </td>
+                            <td><span class="pill {{ $warnaMatching }}">{{ $baris->hasil_matching }}</span></td>
+                            <td>
+                                <div class="flex items-center justify-center gap-1.5">
+                                    <a href="{{ route('laporan-harian.edit', $baris) }}"
+                                       class="btn-act whitespace-nowrap bg-amber-50 text-amber-700 hover:bg-amber-100" title="Edit baris ini">
+                                        <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                        </svg>
+                                        Edit
+                                    </a>
+                                    <form action="{{ route('laporan-harian.destroy', $baris) }}" method="POST"
+                                          onsubmit="return confirm('Hapus baris laporan ini?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-act whitespace-nowrap bg-rose-50 text-rose-600 hover:bg-rose-100" title="Hapus baris ini">
+                                            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 7h12M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m-7 0v12a1 1 0 001 1h6a1 1 0 001-1V7"/>
+                                            </svg>
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforeach
+                </tbody>
+                <tfoot>
+                    <tr>
+                        {{-- 4 kolom sebelum Volume (#, Kode, Plat/Tipe, Bahan). --}}
+                        <td colspan="4" class="angka-label border-t-2 border-slate-200 text-right">
+                            Total Hari Ini
+                        </td>
+                        {{-- Volume + Jam + Matching digabung supaya angka total tidak terpotong. --}}
+                        <td colspan="3" class="border-t-2 border-slate-200 text-right">
+                            <span class="angka-total">{{ number_format($hari['volume']) }} cc</span>
+                            @if ($hari['durasi'] > 0)
+                                <span class="angka-kecil ml-2">&middot; {{ number_format($hari['durasi']) }} mnt</span>
+                            @endif
+                        </td>
+                        {{-- Kolom Aksi dikosongkan. --}}
+                        <td class="border-t-2 border-slate-200"></td>
+                    </tr>
+                </tfoot>
+            </table>
         </div>
     </details>
 </div>

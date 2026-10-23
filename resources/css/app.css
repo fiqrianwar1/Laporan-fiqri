@@ -1079,3 +1079,15 @@
     background-size: 100% 25%;
     border-bottom: 1px solid #c4d2cb;
 }
+
+/* Topbar di desktop kosong (merek, cari, dan menu semuanya sudah ada di
+   sidebar), jadi disembunyikan supaya tidak ada pita putih kosong di atas. */
+@media (min-width: 1024px) {
+    #app-topbar { display: none; }
+}
+
+/* Tombol aksi di banner hero tidak ikut menyusut: teks di kirinya yang
+   mengalah (membungkus), jadi tombolnya tetap satu baris di layar lebar. */
+@media (min-width: 1024px) {
+    .hero-dash > .relative > :last-child { flex-shrink: 0; }
+}
