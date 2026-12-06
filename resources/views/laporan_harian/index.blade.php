@@ -261,6 +261,7 @@
                     </form>
 
                     <x-bulan-chip :aksi="route('laporan-harian.index')" :bulan="request('bulan')" :tahun="request('tahun')" :cabang="request('cabang')" />
+                    <x-tahun-chip :aksi="route('laporan-harian.index')" :tahun="request('tahun')" :bulan="request('bulan')" :cabang="request('cabang')" :daftar="$daftarTahun" />
                 </div>
         </div>
 

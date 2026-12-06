@@ -231,6 +231,8 @@
                     @endif
                 </div>
             </form>
+
+            <x-tahun-chip :aksi="route('manajer.riwayat-order')" :tahun="$tahun" :bulan="$bulan" :cabang="$cabang" :daftar="$daftarTahun" />
             </div>
         </div>
 

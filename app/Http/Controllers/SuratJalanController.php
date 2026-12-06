@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\SuratJalan;
 use App\Support\Cabang;
 use App\Support\NotaGrouper;
+use App\Support\Periode;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -125,10 +126,12 @@ class SuratJalanController extends Controller
             $nomorSurat[$kunci] = ++$posisiSurat;
         }
 
+        $daftarTahun = Periode::daftarTahun();
+
         return view('surat_jalan.index', compact(
             'nomorSurat',
             'suratHalaman', 'totalBaris', 'totalJumlah', 'totalSurat', 'rataPerSurat',
-            'perBarang', 'perCabang', 'bulan', 'tahun', 'cabang'
+            'perBarang', 'perCabang', 'bulan', 'tahun', 'cabang', 'daftarTahun'
         ));
     }
 
@@ -295,9 +298,11 @@ class SuratJalanController extends Controller
             ? Carbon::create()->month((int) $bulan)->translatedFormat('F')
             : null;
 
+        $daftarTahun = Periode::daftarTahun();
+
         $data = compact(
             'baris', 'surat', 'totalBaris', 'totalJumlah',
-            'namaBulan', 'tahun', 'cabang'
+            'namaBulan', 'tahun', 'cabang', 'daftarTahun'
         );
 
         $pdf = Pdf::loadView('surat_jalan.pdf', $data)->setPaper('a4', 'landscape');

@@ -98,6 +98,8 @@
                 @endif
             </div>
         </form>
+
+        <x-tahun-chip :aksi="route('surat-jalan.preview')" :tahun="request('tahun')" :bulan="request('bulan')" :cabang="request('cabang')" :daftar="$daftarTahun" />
     </div>
 
     {{-- Ringkasan singkat --}}

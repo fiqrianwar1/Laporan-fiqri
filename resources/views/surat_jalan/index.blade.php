@@ -228,6 +228,7 @@
                 </form>
 
                 <x-bulan-chip :aksi="route('surat-jalan.index')" :bulan="request('bulan')" :tahun="request('tahun')" :cabang="request('cabang')" />
+                <x-tahun-chip :aksi="route('surat-jalan.index')" :tahun="request('tahun')" :bulan="request('bulan')" :cabang="request('cabang')" :daftar="$daftarTahun" />
             </div>
         </div>
 

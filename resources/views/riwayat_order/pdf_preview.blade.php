@@ -102,6 +102,8 @@
                 @endif
             </div>
         </form>
+
+        <x-tahun-chip :aksi="route('riwayat-order.preview')" :tahun="request('tahun')" :bulan="request('bulan')" :cabang="request('cabang')" :daftar="$daftarTahun" />
     </div>
 
     {{-- Ringkasan singkat --}}

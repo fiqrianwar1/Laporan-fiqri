@@ -128,7 +128,9 @@ Bottom navigation, kartu bertumpuk, dan tombol besar supaya nyaman dipakai satu 
 ### Laporan & Statistik
 - **Dashboard** — satu halaman memuat keempat modul: total laporan & biaya oplosan, total qty oplosan, item dibeli, total belanja, jumlah laporan harian & volume-nya, persentase matching warna, jumlah surat jalan & barang keluar. Dilengkapi tren 6 bulan (4 seri: oplosan, order, harian, surat), ringkasan bulan berjalan, barang paling sering dibeli, kode warna terbanyak, laporan per cabang, dan daftar aktivitas terbaru tiap modul.
 - **Rekap Harian** — total pekerjaan, total volume, total/rata-rata durasi, persentase matching sama, rincian per cabang, dan bahan cat terbanyak dipakai.
-- **Filter** berdasarkan bulan, tahun, dan cabang.
+- **Filter** berdasarkan bulan, tahun, dan cabang. Bulan maupun **tahun** bisa dipilih langsung lewat chip di bawah form filter (klik sekali, tanpa perlu membuka dropdown) — chip tahun otomatis berisi tahun-tahun yang memang ada datanya, digabung dari keempat modul.
+
+  ![Chip pilih tahun pada panel filter](docs/screenshots/filter-periode-tahun.png)
 - **Rincian per cabang** — total nota, nilai, dan qty dipisah tiap cabang.
 - **Total per nota** — dihitung dari seluruh item dalam satu nota (setelah diskon).
 - **Export PDF** — preview di browser, cetak, atau unduh langsung.
@@ -284,6 +286,7 @@ app/
     Cabang.php                     Daftar cabang (satu sumber)
     NotaGrouper.php                Pengelompokan item jadi nota / surat
     HarianGrouper.php              Pengelompokan laporan harian per tanggal
+    Periode.php                    Daftar tahun yang ada datanya (chip pilih tahun)
     FotoNota.php                   Pengolahan & penyaringan foto nota (isi sama = 1 foto)
     SumberData.php                 Pembaca berkas mentah di sumber-data/teks
     Logo.php                       Path logo untuk kop PDF
@@ -305,6 +308,8 @@ public/images/
 resources/views/
   dashboard.blade.php              Dashboard tinter (4 modul)
   components/pager.blade.php       Penomoran halaman bersama
+  components/bulan-chip.blade.php Chip pilih bulan
+  components/tahun-chip.blade.php Chip pilih tahun
   laporan_harian/                  Halaman & PDF laporan harian
   laporan_oplosan/                 Halaman & PDF oplosan
   riwayat_order/                   Halaman & PDF order
@@ -363,6 +368,7 @@ Dropdown filter, form input, dan pengelompokan laporan otomatis ikut menyesuaika
   surat & mode manajer). Di mode manajer daftarnya tidak dipaginasi, jadi variabelnya diisi daftar
   surat yang sedang tampil; kalau tidak, halaman **Pantau Surat Jalan** gagal (undefined variable).
 - **Form unggah** — form Tambah/Edit Surat Jalan memakai `enctype="multipart/form-data"`; tanpa itu file tidak ikut terkirim dan request jatuh ke halaman login. Foto lama tetap ditampilkan di form Edit dan hanya dihapus dari storage kalau benar-benar diganti.
+- **Chip pilih tahun** — `App\Support\Periode::daftarTahun()` mengumpulkan tahun dari keempat tabel (ditambah tahun berjalan) lalu diurutkan dari yang terbaru; komponen `x-tahun-chip` merendernya sebagai link biasa (jalan tanpa JS) dan membawa filter bulan & cabang yang sedang aktif. Filter lewat form `Tahun` tetap seperti semula - chip ini hanya jalan pintas.
 - **Data sumber** — `SumberDataSeeder` membaca teks di `sumber-data/teks/` lalu **membandingkan hasil rekapnya dengan angka yang tercetak di dokumen asli**; kalau meleset, impor berhenti dengan error supaya data tidak masuk setengah jalan. Folder `sumber-data/` selain `teks/` (PDF & foto asli) tidak ikut ke repo - kalau teksnya tidak ada, impor dilewati tanpa menggagalkan `php artisan db:seed`.
 
 ---

@@ -6,6 +6,7 @@ use App\Http\Controllers\RiwayatOrderController;
 use App\Models\LaporanHarianOplosan;
 use App\Support\Cabang;
 use App\Support\HarianGrouper;
+use App\Support\Periode;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -133,9 +134,11 @@ class LaporanHarianOplosanController extends Controller
             ->take(6)
             ->values();
 
+        $daftarTahun = Periode::daftarTahun();
+
         return view('laporan_harian.index', compact(
             'hariHalaman', 'totalBaris', 'totalVolume', 'totalDurasi', 'persenSama',
-            'perCabang', 'perBahan', 'bulan', 'tahun', 'cabang'
+            'perCabang', 'perBahan', 'bulan', 'tahun', 'cabang', 'daftarTahun'
         ));
     }
 
@@ -267,9 +270,11 @@ class LaporanHarianOplosanController extends Controller
             ? Carbon::create()->month((int) $bulan)->translatedFormat('F')
             : null;
 
+        $daftarTahun = Periode::daftarTahun();
+
         $data = compact(
             'baris', 'hari', 'totalBaris', 'totalVolume', 'totalDurasi', 'jumlahSama',
-            'namaBulan', 'tahun', 'cabang'
+            'namaBulan', 'tahun', 'cabang', 'daftarTahun'
         );
 
         $pdf = Pdf::loadView('laporan_harian.pdf', $data)->setPaper('a4', 'landscape');

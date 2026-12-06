@@ -6,6 +6,7 @@ use App\Http\Controllers\RiwayatOrderController;
 use App\Models\LaporanOplosan;
 use App\Support\Cabang;
 use App\Support\NotaGrouper;
+use App\Support\Periode;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -78,9 +79,11 @@ class LaporanOplosanController extends Controller
 
         $notas = RiwayatOrderController::paginateNotas($semuaNota, RiwayatOrderController::NOTA_PER_HALAMAN, $request);
 
+        $daftarTahun = Periode::daftarTahun();
+
         return view('laporan_oplosan.index', compact(
             'notas', 'totalOplosan', 'totalCc', 'totalBiaya', 'bulan', 'tahun', 'cabang',
-            'totalNota', 'totalNilaiNota', 'rataPerNota', 'perCabang'
+            'totalNota', 'totalNilaiNota', 'rataPerNota', 'perCabang', 'daftarTahun'
         ));
     }
 
@@ -274,9 +277,11 @@ class LaporanOplosanController extends Controller
             ? \Illuminate\Support\Carbon::create()->month((int) $bulan)->translatedFormat('F')
             : null;
 
+        $daftarTahun = Periode::daftarTahun();
+
         $data = compact(
             'notas', 'bagian', 'totalOplosan', 'totalCc', 'totalBiaya',
-            'namaBulan', 'tahun', 'cabang'
+            'namaBulan', 'tahun', 'cabang', 'daftarTahun'
         );
 
         $pdf = Pdf::loadView('laporan_oplosan.pdf', $data)->setPaper('a4', 'landscape');

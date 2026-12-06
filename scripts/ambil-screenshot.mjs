@@ -47,13 +47,18 @@ await jepret(tinter, 'dashboard-desktop')
 await jepret(tinter, 'dashboard-desktop-penuh', { penuh: true })
 
 await tinter.goto(`${BASE}/surat-jalan`, { waitUntil: 'networkidle' })
-await jepret(tinter, 'surat-jalan-desktop')
+await jepret(tinter, 'surat-jalan-desktop', { tinggi: 1100 })
 
 await tinter.goto(`${BASE}/laporan-oplosan`, { waitUntil: 'networkidle' })
-await jepret(tinter, 'laporan-oplosan-desktop')
+await jepret(tinter, 'laporan-oplosan-desktop', { tinggi: 1100 })
+
+// Panel filter periode dijepret sendiri: form Bulan/Tahun/Cabang plus chip
+// bulan & chip tahun, supaya fitur pilih-tahun dengan sekali klik kelihatan.
+await tinter.locator('.filter-panel').first().screenshot({ path: `${OUT}/filter-periode-tahun.png` })
+console.log(`✓ ${OUT}/filter-periode-tahun.png`)
 
 await tinter.goto(`${BASE}/riwayat-order`, { waitUntil: 'networkidle' })
-await jepret(tinter, 'riwayat-order-desktop')
+await jepret(tinter, 'riwayat-order-desktop', { tinggi: 1100 })
 
 await tinter.goto(`${BASE}/laporan-harian`, { waitUntil: 'networkidle' })
 await jepret(tinter, 'laporan-harian-desktop', { penuh: true })

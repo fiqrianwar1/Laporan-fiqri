@@ -227,6 +227,7 @@
             </form>
 
             <x-bulan-chip :aksi="route('riwayat-order.index')" :bulan="request('bulan')" :tahun="request('tahun')" :cabang="request('cabang')" />
+            <x-tahun-chip :aksi="route('riwayat-order.index')" :tahun="request('tahun')" :bulan="request('bulan')" :cabang="request('cabang')" :daftar="$daftarTahun" />
         </div>
     </div>
     {{-- ================= DAFTAR NOTA ================= --}}

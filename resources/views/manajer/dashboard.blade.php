@@ -242,6 +242,8 @@
                     @endif
                 </div>
             </form>
+
+            <x-tahun-chip :aksi="route('manajer.dashboard')" :tahun="$tahun" :bulan="$bulan" :daftar="$daftarTahun" />
             </div>
         </div>
 

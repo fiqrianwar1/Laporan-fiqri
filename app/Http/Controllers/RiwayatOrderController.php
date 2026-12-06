@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\RiwayatOrder;
 use App\Support\Cabang;
 use App\Support\NotaGrouper;
+use App\Support\Periode;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -78,9 +79,11 @@ class RiwayatOrderController extends Controller
 
         $notas = $this->paginateNotas($semuaNota, self::NOTA_PER_HALAMAN, $request);
 
+        $daftarTahun = Periode::daftarTahun();
+
         return view('riwayat_order.index', compact(
             'notas', 'totalBelanja', 'totalItem', 'bulan', 'tahun', 'cabang',
-            'totalNota', 'totalNilaiNota', 'rataPerNota', 'perCabang'
+            'totalNota', 'totalNilaiNota', 'rataPerNota', 'perCabang', 'daftarTahun'
         ));
     }
 
@@ -319,9 +322,11 @@ class RiwayatOrderController extends Controller
 
         // Halaman preview butuh daftar transaksi mentah untuk ringkasan
         // (jumlah transaksi & total qty), jadi $orders ikut dikirim.
+        $daftarTahun = Periode::daftarTahun();
+
         $data = compact(
             'notas', 'bagian', 'orders', 'totalBelanja',
-            'namaBulan', 'tahun', 'cabang'
+            'namaBulan', 'tahun', 'cabang', 'daftarTahun'
         );
 
         $pdf = Pdf::loadView('riwayat_order.pdf', $data)->setPaper('a4', 'landscape');
